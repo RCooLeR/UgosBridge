@@ -473,16 +473,16 @@ var je = class {
 	_$AI(e) {
 		Ae(this, e);
 	}
-}, Re = ce.litHtmlPolyfillSupport;
-Re?.(ke, Me), (ce.litHtmlVersions ??= []).push("3.3.3");
-var ze = (e, t, n) => {
+};
+(0, ce.litHtmlPolyfillSupport)?.(ke, Me), (ce.litHtmlVersions ??= []).push("3.3.3");
+var Re = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
 		r._$litPart$ = i = new Me(t.insertBefore(me(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Be = globalThis, Ve = class extends h {
+}, ze = globalThis, Be = class extends h {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -492,7 +492,7 @@ var ze = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ze(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Re(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -504,21 +504,19 @@ var ze = (e, t, n) => {
 		return S;
 	}
 };
-Ve._$litElement$ = !0, Ve.finalized = !0, Be.litElementHydrateSupport?.({ LitElement: Ve });
-var He = Be.litElementPolyfillSupport;
-He?.({ LitElement: Ve }), (Be.litElementVersions ??= []).push("4.2.2");
+Be._$litElement$ = !0, Be.finalized = !0, ze.litElementHydrateSupport?.({ LitElement: Be }), (0, ze.litElementPolyfillSupport)?.({ LitElement: Be }), (ze.litElementVersions ??= []).push("4.2.2");
 // ../node_modules/@lit/reactive-element/decorators/custom-element.js
-var Ue = (e) => (t, n) => {
+var Ve = (e) => (t, n) => {
 	n === void 0 ? customElements.define(e, t) : n.addInitializer(() => {
 		customElements.define(e, t);
 	});
-}, We = {
+}, He = {
 	attribute: !0,
 	type: String,
 	converter: ae,
 	reflect: !1,
 	hasChanged: oe
-}, Ge = (e = We, t, n) => {
+}, Ue = (e = He, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -541,15 +539,15 @@ var Ue = (e) => (t, n) => {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function Ke(e) {
-	return (t, n) => typeof n == "object" ? Ge(e, t, n) : ((e, t, n) => {
+function We(e) {
+	return (t, n) => typeof n == "object" ? Ue(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
 // ../node_modules/@lit/reactive-element/decorators/state.js
-function qe(e) {
-	return Ke({
+function Ge(e) {
+	return We({
 		...e,
 		state: !0,
 		attribute: !1
@@ -574,18 +572,18 @@ var T = {
 	danger: "#ff6b7d",
 	shellTop: "rgba(7, 18, 35, 0.98)",
 	shellBottom: "rgba(2, 11, 24, 0.98)"
-}, Je = [
+}, Ke = [
 	T.green,
 	T.cyan,
 	T.purple,
 	T.softBlue
-], Ye = (e) => Je[e % Je.length] ?? T.green, Xe = /^sensor\.ugos_bridge_host_(.+?)_cpu_usage_percent$/, Ze = /^sensor\.ugos_bridge_project_(.+?)_cpu_usage_percent$/, Qe = /^sensor\.([a-z0-9_]+)_\1_cpu(?:_|$)/, $e = /^(?:sensor|binary_sensor)\.ugos_bridge_host_(.+?)_(?:array|bond|container|cooling|disk|filesystem|gpu|health|network|process|project|software|ups|vm)_/, et = /^(?:container|process|project|vm)(?:_|$)/, tt = /^(?:container|project|vm)_/, nt = [
+], qe = (e) => Ke[e % Ke.length] ?? T.green, Je = /^sensor\.ugos_bridge_host_(.+?)_cpu_usage_percent$/, Ye = /^sensor\.ugos_bridge_project_(.+?)_cpu_usage_percent$/, Xe = /^sensor\.([a-z0-9_]+)_\1_cpu(?:_|$)/, Ze = /^(?:sensor|binary_sensor)\.ugos_bridge_host_(.+?)_(?:array|bond|container|cooling|disk|filesystem|gpu|health|network|process|project|software|ups|vm)_/, Qe = /^(?:container|process|project|vm)(?:_|$)/, $e = /^(?:container|project|vm)_/, et = [
 	"compose_project_",
 	"docker_container_",
 	"project_",
 	"virtual_machine_",
 	"virtual_machines_"
-], rt = /^(?:sensor|binary_sensor)\.([a-z0-9_]+)_(?:array|bond|cooling|disk|filesystem|gpu|health|network|software|ups)_[a-z0-9][a-z0-9_]*_[a-z0-9_]+(?:_\d+)?$/, it = /^(?:sensor|binary_sensor)\.ugos_bridge_container_(.+?)_(cpu_usage_percent|memory_usage_bytes|running)$/, at = /^(?:sensor|binary_sensor)\.ugos_bridge_vm_(.+?)_(cpu_usage_percent|memory_usage_bytes|running)$/, ot = /^sensor\.ugos_bridge_process_(.+?)_(process_count|cpu_usage_percent|memory_usage_bytes|cpu_time_seconds)$/, st = {
+], tt = /^(?:sensor|binary_sensor)\.([a-z0-9_]+)_(?:array|bond|cooling|disk|filesystem|gpu|health|network|software|ups)_[a-z0-9][a-z0-9_]*_[a-z0-9_]+(?:_\d+)?$/, nt = /^(?:sensor|binary_sensor)\.ugos_bridge_container_(.+?)_(cpu_usage_percent|memory_usage_bytes|running)$/, rt = /^(?:sensor|binary_sensor)\.ugos_bridge_vm_(.+?)_(cpu_usage_percent|memory_usage_bytes|running)$/, it = /^sensor\.ugos_bridge_process_(.+?)_(process_count|cpu_usage_percent|memory_usage_bytes|cpu_time_seconds)$/, at = {
 	cpu: "cpu_usage_percent",
 	load1: "load_1",
 	cpufreq: "cpu_frequency_mhz",
@@ -593,29 +591,29 @@ var T = {
 	memoryUsedPercent: "memory_used_percent",
 	swapUsedPercent: "swap_used_percent",
 	uptime: "uptime_seconds"
-}, ct = /* @__PURE__ */ new WeakMap(), lt = /* @__PURE__ */ new WeakMap(), ut = (e) => {
-	let t = ct.get(e);
+}, ot = /* @__PURE__ */ new WeakMap(), st = /* @__PURE__ */ new WeakMap(), ct = (e) => {
+	let t = ot.get(e);
 	return t || (t = {
 		prefixEntries: /* @__PURE__ */ new Map(),
 		computedResults: /* @__PURE__ */ new Map(),
 		resolutionResults: /* @__PURE__ */ new Map(),
 		booleanResults: /* @__PURE__ */ new Map()
-	}, ct.set(e, t)), t;
+	}, ot.set(e, t)), t;
 }, E = (e) => {
-	let t = ut(e);
+	let t = ct(e);
 	return t.keys ||= Object.keys(e), t.keys;
 }, D = (e) => {
-	let t = ut(e);
+	let t = ct(e);
 	return t.entries ||= Object.entries(e), t.entries;
 }, O = (e) => {
-	let t = ut(e);
+	let t = ct(e);
 	return t.values ||= Object.values(e), t.values;
-}, dt = (e, t) => {
-	let n = ut(e), r = n.prefixEntries.get(t);
+}, lt = (e, t) => {
+	let n = ct(e), r = n.prefixEntries.get(t);
 	if (r) return r;
 	let i = D(e).filter(([e]) => e.startsWith(t));
 	return n.prefixEntries.set(t, i), i;
-}, k = (e, t) => Array.from(new Map(t.flatMap((t) => dt(e, t))).entries()), A = (e, t) => t.find((t) => qn(e[t])), j = (e, t, n, r = "sensor.") => {
+}, k = (e, t) => Array.from(new Map(t.flatMap((t) => lt(e, t))).entries()), A = (e, t) => t.find((t) => Gn(e[t])), j = (e, t, n, r = "sensor.") => {
 	let i = J(n);
 	return D(e).filter(([e, n]) => {
 		if (!e.startsWith(r)) return !1;
@@ -626,57 +624,57 @@ var T = {
 	...t,
 	unit: void 0
 }), N = (e, t, n) => {
-	let r = ut(e), i = r.computedResults.get(t);
+	let r = ct(e), i = r.computedResults.get(t);
 	if (i !== void 0) return i;
 	let a = n();
 	return r.computedResults.set(t, a), a;
 }, P = (e, t, n) => {
-	let r = ut(e);
+	let r = ct(e);
 	if (r.resolutionResults.has(t)) return r.resolutionResults.get(t);
 	let i = n();
 	return r.resolutionResults.set(t, i), i;
-}, ft = (e) => {
+}, ut = (e) => {
 	if (!e) return;
-	let t = lt.get(e), n = typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : "", r = tr(typeof e.attributes.unit_of_measurement == "string" ? e.attributes.unit_of_measurement : void 0);
+	let t = st.get(e), n = typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : "", r = $n(typeof e.attributes.unit_of_measurement == "string" ? e.attributes.unit_of_measurement : void 0);
 	return !t || t.friendlyName !== n || t.unit !== r ? (t = {
 		friendlyName: n,
 		friendlyNameLower: n.toLowerCase(),
 		state: e.state,
 		unit: r
-	}, lt.set(e, t)) : t.state !== e.state && (t.state = e.state, t.parsedNumber = void 0, t.textState = void 0), t;
-}, pt = () => ({ samples: [] }), mt = (e, t, n) => {
+	}, st.set(e, t)) : t.state !== e.state && (t.state = e.state, t.parsedNumber = void 0, t.textState = void 0), t;
+}, dt = () => ({ samples: [] }), ft = (e, t, n) => {
 	let r = e?.states;
 	if (!r) return null;
-	ct.delete(r);
-	let i = Vt(r, t?.host);
+	ot.delete(r);
+	let i = zt(r, t?.host);
 	if (!i) return null;
-	let a = `ugos_bridge_host_${i}`, o = F(r, i, "cpu"), s = F(r, i, "memoryUsedBytes"), c = sn(r, i, "cpu") ?? 0, l = cn(r, i), u = l.value, d = sn(r, i, "cpufreq"), f = sn(r, i, "uptime") ?? 0, p = sn(r, i, "memoryUsedBytes") ?? 0, m = sn(r, i, "memoryUsedPercent") ?? 0, ee = sn(r, i, "swapUsedPercent") ?? 0, te = Gt(p, m, t?.memoryTotalBytes), ne = Ut(r, i, t?.host), re = Ct(r, o), ie = wt(r, s, te, p), ae = Hn(r, i), oe = Dt(ae, r[o ?? ""]), se = It(r, i), h = kn(se, [
+	let a = `ugos_bridge_host_${i}`, o = F(r, i, "cpu"), s = F(r, i, "memoryUsedBytes"), c = an(r, i, "cpu") ?? 0, l = on(r, i), u = l.value, d = an(r, i, "cpufreq"), f = an(r, i, "uptime") ?? 0, p = an(r, i, "memoryUsedBytes") ?? 0, m = an(r, i, "memoryUsedPercent") ?? 0, ee = an(r, i, "swapUsedPercent") ?? 0, te = Ut(p, m, t?.memoryTotalBytes), ne = Vt(r, i, t?.host), re = xt(r, o), ie = St(r, s, te, p), ae = Bn(r, i), oe = Tt(ae, r[o ?? ""]), se = Pt(r, i), h = Dn(se, [
 		"cpu",
 		"package",
 		"soc",
 		"core",
 		"tctl"
-	]), ce = Bt(r, i), g = an(r, i, a)[0], le = g === void 0 ? void 0 : bn(r, i, a, g, "busy"), ue = g === void 0 ? void 0 : bn(r, i, a, g, "current"), de = g === void 0 ? void 0 : bn(r, i, a, g, "max"), _ = g === void 0 ? void 0 : vr(r, i, a, g), fe = g === void 0 ? void 0 : z(r, ue), pe = g === void 0 ? void 0 : z(r, de), v = kn(se, [
+	]), ce = Rt(r, i), g = nn(r, i, a)[0], le = g === void 0 ? void 0 : vn(r, i, a, g, "busy"), ue = g === void 0 ? void 0 : vn(r, i, a, g, "current"), de = g === void 0 ? void 0 : vn(r, i, a, g, "max"), _ = g === void 0 ? void 0 : gr(r, i, a, g), fe = g === void 0 ? void 0 : z(r, ue), pe = g === void 0 ? void 0 : z(r, de), v = Dn(se, [
 		"gpu",
 		"graphics",
 		"igpu",
 		"intel"
-	]), me = g === void 0 ? [] : xn(r, i, a, g, [
+	]), me = g === void 0 ? [] : yn(r, i, a, g, [
 		le,
 		ue,
 		de
-	]), he = Tt(r, me), ge = Et(r, me), _e = Kt(Nt(r, i), t?.storageFilesystems), ve = Yt(r, i, a).map((e) => gt(r, i, ne, e)).filter((e) => e !== null).sort((e, t) => e.name.localeCompare(t.name)), ye = _t(Pt(r, i), _e, ve), be = Jt(ae), xe = Array.from(new Set(be)).map((e) => vt(ae, e)).filter((e) => e !== null).sort((e, t) => t.cpuPercent - e.cpuPercent || e.title.localeCompare(t.title)), y = Zt(r, i, a), Se = Qt(r, i, a), Ce = qt($t(Array.from(/* @__PURE__ */ new Set([...y, ...Se])).sort(), t?.networkInterfaces), t?.networkInterfaces), we = Ce.map((e) => y.includes(e) ? jt(r, i, e, se) : Mt(r, i, e, se)).filter((e) => e !== null).sort((e, t) => e.name.localeCompare(t.name)), Te = Ce.filter((e) => y.includes(e)), b = Te.length > 0 ? Te : y, x = b.reduce((e, t) => e + (z(r, gn(r, i, t, "rx")) ?? 0) * 8, 0), S = b.reduce((e, t) => e + (z(r, gn(r, i, t, "tx")) ?? 0) * 8, 0), C = en(Ce), Ee = Object.fromEntries(C.map((e) => [e, nn(r, i, e)])), w = (o ? r[o]?.last_updated : void 0) ?? (o ? r[o]?.last_changed : void 0) ?? `${c}:${m}:${_ ?? 0}:${x}:${S}:${JSON.stringify(Ee)}`, De = En(n, {
+	]), he = Ct(r, me), ge = wt(r, me), _e = Wt(jt(r, i), t?.storageFilesystems), ve = qt(r, i, a).map((e) => mt(r, i, ne, e)).filter((e) => e !== null).sort((e, t) => e.name.localeCompare(t.name)), ye = ht(Mt(r, i), _e, ve), be = Kt(ae), xe = Array.from(new Set(be)).map((e) => gt(ae, e)).filter((e) => e !== null).sort((e, t) => t.cpuPercent - e.cpuPercent || e.title.localeCompare(t.title)), y = Yt(r, i, a), Se = Xt(r, i, a), Ce = Gt(Zt(Array.from(/* @__PURE__ */ new Set([...y, ...Se])).sort(), t?.networkInterfaces), t?.networkInterfaces), we = Ce.map((e) => y.includes(e) ? kt(r, i, e, se) : At(r, i, e, se)).filter((e) => e !== null).sort((e, t) => e.name.localeCompare(t.name)), Te = Ce.filter((e) => y.includes(e)), b = Te.length > 0 ? Te : y, x = b.reduce((e, t) => e + (z(r, mn(r, i, t, "rx")) ?? 0) * 8, 0), S = b.reduce((e, t) => e + (z(r, mn(r, i, t, "tx")) ?? 0) * 8, 0), C = Qt(Ce), Ee = Object.fromEntries(C.map((e) => [e, en(r, i, e)])), w = (o ? r[o]?.last_updated : void 0) ?? (o ? r[o]?.last_changed : void 0) ?? `${c}:${m}:${_ ?? 0}:${x}:${S}:${JSON.stringify(Ee)}`, De = wn(n, {
 		key: w,
-		timestampLabel: Lr(w),
+		timestampLabel: Fr(w),
 		cpuPercent: c,
 		ramPercent: m,
 		gpuPercent: _ ?? 0,
 		load1: u,
 		networkBpsBySlug: Ee
-	}), Oe = Dn(De.samples.map((e) => e.cpuPercent), c, 12), ke = Dn(De.samples.map((e) => e.ramPercent), m, 12), Ae = Dn(De.samples.map((e) => e.gpuPercent), _ ?? 0, 12), je = Dn(De.samples.map((e) => e.load1), u, 12), Me = On(De.samples, C, Ee), Ne = C.map((e, t) => ({
+	}), Oe = Tn(De.samples.map((e) => e.cpuPercent), c, 12), ke = Tn(De.samples.map((e) => e.ramPercent), m, 12), Ae = Tn(De.samples.map((e) => e.gpuPercent), _ ?? 0, 12), je = Tn(De.samples.map((e) => e.load1), u, 12), Me = En(De.samples, C, Ee), Ne = C.map((e, t) => ({
 		key: e,
-		label: Vr(e),
-		color: rn(e, t),
+		label: zr(e),
+		color: tn(e, t),
 		currentBps: Ee[e] ?? 0,
 		series: Me.map((t) => t.totalsByInterface[e] ?? 0)
 	})), Pe = [
@@ -725,7 +723,7 @@ var T = {
 			downloadBps: x,
 			uploadBps: S
 		}
-	], Fe = ht({
+	], Fe = pt({
 		cpuFans: ce.cpu,
 		cpuFrequencyMHz: d,
 		cpuPercent: c,
@@ -744,19 +742,19 @@ var T = {
 		ramSeries: ke,
 		swapUsedPercent: ee,
 		uptimeSeconds: f
-	}), Ie = Un(i);
+	}), Ie = Vn(i);
 	return {
 		history: De,
-		watchEntityIds: Wn(r, Ie, t?.ipEntity, i),
+		watchEntityIds: Hn(r, Ie, t?.ipEntity, i),
 		watchPrefixes: Ie,
 		model: {
 			deviceInfo: {
 				model: t?.deviceModel ?? "UGREEN NAS",
 				ugosVersion: t?.ugosVersion ?? "Unavailable",
 				hostname: ne,
-				ipAddress: Wt(r, t),
+				ipAddress: Ht(r, t),
 				uptimeSeconds: f,
-				lastUpdated: Rr(w)
+				lastUpdated: Ir(w)
 			},
 			hardwareSummary: Pe,
 			hardwareDetails: Fe,
@@ -779,7 +777,7 @@ var T = {
 			topProcesses: oe
 		}
 	};
-}, ht = ({ cpuFans: e, cpuFrequencyMHz: t, cpuPercent: n, cpuSeries: r, cpuTemperature: i, gpuBusyPercent: a, gpuCurrentMHz: o, gpuMaxMHz: s, gpuSeries: c, gpuTemperature: l, load1: u, loadValueText: d, memoryTotalBytes: f, memoryUsedBytes: p, memoryUsedPercent: m, ramSeries: ee, swapUsedPercent: te, uptimeSeconds: ne }) => {
+}, pt = ({ cpuFans: e, cpuFrequencyMHz: t, cpuPercent: n, cpuSeries: r, cpuTemperature: i, gpuBusyPercent: a, gpuCurrentMHz: o, gpuMaxMHz: s, gpuSeries: c, gpuTemperature: l, load1: u, loadValueText: d, memoryTotalBytes: f, memoryUsedBytes: p, memoryUsedPercent: m, ramSeries: ee, swapUsedPercent: te, uptimeSeconds: ne }) => {
 	let re = [{
 		key: "cpu",
 		title: "CPU",
@@ -806,7 +804,7 @@ var T = {
 			})),
 			{
 				label: "Uptime",
-				value: zr(ne)
+				value: Lr(ne)
 			}
 		]
 	}, {
@@ -819,11 +817,11 @@ var T = {
 		detailRows: [
 			{
 				label: "Used",
-				value: Br(p)
+				value: Rr(p)
 			},
 			{
 				label: "Total",
-				value: Br(f)
+				value: Rr(f)
 			},
 			{
 				label: "Usage",
@@ -861,10 +859,10 @@ var T = {
 			}
 		]
 	}), re;
-}, gt = (e, t, n, r) => {
-	let i = dn(e, t, r, "size"), a = z(e, i), o = z(e, dn(e, t, r, "temperature")), s = z(e, dn(e, t, r, "read")), c = z(e, dn(e, t, r, "write")), l = z(e, dn(e, t, r, "busy")), u = Jn(e, fn(e, t, r, "model")), d = dr(Jn(e, fn(e, t, r, "type")));
+}, mt = (e, t, n, r) => {
+	let i = ln(e, t, r, "size"), a = z(e, i), o = z(e, ln(e, t, r, "temperature")), s = z(e, ln(e, t, r, "read")), c = z(e, ln(e, t, r, "write")), l = z(e, ln(e, t, r, "busy")), u = Kn(e, un(e, t, r, "model")), d = lr(Kn(e, un(e, t, r, "type")));
 	if (a === void 0 && o === void 0 && s === void 0 && c === void 0 && l === void 0 && u === void 0 && d === void 0) return null;
-	let f = ur(u), p = B(e[i ?? ""], "name"), m = yr(e[i ?? ""], "Size", n) ?? p ?? Fr(r);
+	let f = cr(u), p = B(e[i ?? ""], "name"), m = _r(e[i ?? ""], "Size", n) ?? p ?? Nr(r);
 	return {
 		name: d === "hdd" ? `${f ?? m} ${(p ?? r).toUpperCase()}` : f ?? m,
 		model: d ? d.toUpperCase() : o === void 0 ? "Disk" : "Physical Disk",
@@ -873,44 +871,44 @@ var T = {
 		readBytesPerSecond: s,
 		writeBytesPerSecond: c,
 		busyPercent: l,
-		status: jn(o),
+		status: kn(o),
 		mediaType: d,
 		diskSlug: r,
 		deviceName: p,
 		deviceModel: f ?? void 0
 	};
-}, _t = (e, t, n) => {
+}, ht = (e, t, n) => {
 	if (e.length === 0) return t.map((e, t) => ({
 		key: e.slug,
-		name: pr(Pr(e.slug)),
+		name: dr(Mr(e.slug)),
 		layout: e.readOnly ? "Filesystem | Read-only" : "Filesystem",
 		status: e.readOnly ? "warning" : "healthy",
 		usedBytes: e.usedBytes,
 		totalBytes: e.totalBytes,
-		accent: Ye(t)
+		accent: qe(t)
 	}));
 	let r = [...t];
 	return e.map((t, i) => {
-		let a = r.findIndex((e) => Math.abs(e.totalBytes - t.sizeBytes) / Math.max(t.sizeBytes, 1) < .05), o = a >= 0 ? r.splice(a, 1)[0] : void 0, s = mr(t, n), c = o ? pr(Pr(o.slug)) : void 0, l = fr(t.level), u = At(t.members, n), d = u.length === 0 && e.length === 1 ? n.map((e) => e.diskSlug).filter((e) => !!e) : u;
+		let a = r.findIndex((e) => Math.abs(e.totalBytes - t.sizeBytes) / Math.max(t.sizeBytes, 1) < .05), o = a >= 0 ? r.splice(a, 1)[0] : void 0, s = fr(t, n), c = o ? dr(Mr(o.slug)) : void 0, l = ur(t.level), u = Ot(t.members, n), d = u.length === 0 && e.length === 1 ? n.map((e) => e.diskSlug).filter((e) => !!e) : u;
 		return {
 			key: t.slug,
 			name: s ?? c ?? t.name,
 			layout: [l, c].filter(Boolean).join(" | ") || `${t.slug.toUpperCase()} Array`,
-			driveCountText: hr(t.activeDisks, t.totalDisks),
+			driveCountText: pr(t.activeDisks, t.totalDisks),
 			status: t.degradedDisks > 0 ? "degraded" : o?.readOnly ? "warning" : "healthy",
 			usedBytes: o?.usedBytes ?? 0,
 			totalBytes: o?.totalBytes ?? t.sizeBytes,
-			accent: Ye(i),
+			accent: qe(i),
 			driveSlugs: d
 		};
 	});
-}, vt = (e, t) => {
-	let n = wn(e, t), r = Cn(e, t, "cpu"), i = e[n ?? ""], a = V(i, "cpu_usage_percent") ?? z(e, r), o = V(i, "memory_usage_bytes") ?? z(e, Cn(e, t, "memory")), s = V(i, "total_containers") ?? z(e, Cn(e, t, "total")), c = V(i, "running_containers") ?? z(e, Cn(e, t, "running"));
+}, gt = (e, t) => {
+	let n = Sn(e, t), r = xn(e, t, "cpu"), i = e[n ?? ""], a = V(i, "cpu_usage_percent") ?? z(e, r), o = V(i, "memory_usage_bytes") ?? z(e, xn(e, t, "memory")), s = V(i, "total_containers") ?? z(e, xn(e, t, "total")), c = V(i, "running_containers") ?? z(e, xn(e, t, "running"));
 	if (a === void 0 || o === void 0 || s === void 0 || c === void 0) return null;
-	let l = yt(t, xt(e, t, n ?? r)), u = bt(t, o, l);
+	let l = _t(t, yt(e, t, n ?? r)), u = vt(t, o, l);
 	return {
 		key: t,
-		title: _r(B(i, "project") ?? yr(i, "CPU", "") ?? yr(e[r ?? ""], "CPU", "") ?? t.split("_").filter(Boolean).map(Ir).join(" ")),
+		title: hr(B(i, "project") ?? _r(i, "CPU", "") ?? _r(e[r ?? ""], "CPU", "") ?? t.split("_").filter(Boolean).map(Pr).join(" ")),
 		cpuPercent: a,
 		memoryBytes: u,
 		runningContainers: Math.round(c),
@@ -918,23 +916,23 @@ var T = {
 		status: c <= 0 ? "down" : c < s ? "partial" : "up",
 		containers: l
 	};
-}, yt = (e, t) => e === "virtual_machines" ? t.map((e) => e.running ? e : {
+}, _t = (e, t) => e === "virtual_machines" ? t.map((e) => e.running ? e : {
 	...e,
 	memoryBytes: 0
-}) : t, bt = (e, t, n) => e !== "virtual_machines" || n.length === 0 ? t : n.reduce((e, t) => e + (t.running ? t.memoryBytes : 0), 0), xt = (e, t, n) => {
+}) : t, vt = (e, t, n) => e !== "virtual_machines" || n.length === 0 ? t : n.reduce((e, t) => e + (t.running ? t.memoryBytes : 0), 0), yt = (e, t, n) => {
 	let r = H(e[n ?? ""], "containers");
-	if (r.length > 0) return r.map((e, n) => St(e, t, n)).filter((e) => e !== null).sort((e, t) => Number(t.running) - Number(e.running) || t.cpuPercent - e.cpuPercent || t.memoryBytes - e.memoryBytes || e.name.localeCompare(t.name));
+	if (r.length > 0) return r.map((e, n) => bt(e, t, n)).filter((e) => e !== null).sort((e, t) => Number(t.running) - Number(e.running) || t.cpuPercent - e.cpuPercent || t.memoryBytes - e.memoryBytes || e.name.localeCompare(t.name));
 	let i = /* @__PURE__ */ new Map();
 	for (let [n, r] of D(e)) {
-		if (!qn(r)) continue;
-		let e = it.exec(n) ?? at.exec(n), a = Er(r), o = e?.[2] ?? a?.metric, s = B(r, "container"), c = Tr(B(r, "project_slug") ?? B(r, "project")), l = B(r, "image"), u = B(r, "status"), d = B(r, "state"), f = Yn(r, "running");
+		if (!Gn(r)) continue;
+		let e = nt.exec(n) ?? rt.exec(n), a = wr(r), o = e?.[2] ?? a?.metric, s = B(r, "container"), c = Cr(B(r, "project_slug") ?? B(r, "project")), l = B(r, "image"), u = B(r, "status"), d = B(r, "state"), f = qn(r, "running");
 		if (!(s || l !== void 0 || u !== void 0 || d !== void 0 || f !== void 0 || V(r, "memory_current_bytes") !== void 0 || V(r, "memory_limit_bytes") !== void 0 || o !== void 0)) continue;
 		let p = a?.key ?? J(s ?? B(r, "container_slug") ?? B(r, "container_id") ?? e?.[1] ?? n), m = i.get(p) ?? { key: p };
-		m.projectSlug = c ?? m.projectSlug ?? Ar(p, r, t), m.name = s ?? m.name ?? a?.name, m.image = m.image ?? l, m.status = m.status ?? u, m.state = m.state ?? d ?? (o === "running" ? Or(r) : void 0), m.memoryCurrentBytes = m.memoryCurrentBytes ?? V(r, "memory_current_bytes"), m.memoryLimitBytes = m.memoryLimitBytes ?? V(r, "memory_limit_bytes"), m.cpuPercent = V(r, "cpu_usage_percent") ?? (o === "cpu_usage_percent" ? G(r.state) : void 0) ?? m.cpuPercent ?? 0, m.memoryBytes = V(r, "memory_usage_bytes") ?? (o === "memory_usage_bytes" ? G(r.state) : void 0) ?? m.memoryBytes ?? 0, m.running = f ?? (o === "running" ? kr(r, m.state) : void 0) ?? m.running, i.set(p, m);
+		m.projectSlug = c ?? m.projectSlug ?? Or(p, r, t), m.name = s ?? m.name ?? a?.name, m.image = m.image ?? l, m.status = m.status ?? u, m.state = m.state ?? d ?? (o === "running" ? Er(r) : void 0), m.memoryCurrentBytes = m.memoryCurrentBytes ?? V(r, "memory_current_bytes"), m.memoryLimitBytes = m.memoryLimitBytes ?? V(r, "memory_limit_bytes"), m.cpuPercent = V(r, "cpu_usage_percent") ?? (o === "cpu_usage_percent" ? G(r.state) : void 0) ?? m.cpuPercent ?? 0, m.memoryBytes = V(r, "memory_usage_bytes") ?? (o === "memory_usage_bytes" ? G(r.state) : void 0) ?? m.memoryBytes ?? 0, m.running = f ?? (o === "running" ? Dr(r, m.state) : void 0) ?? m.running, i.set(p, m);
 	}
-	return Array.from(i.values()).filter((e) => e.projectSlug === void 0 ? jr(e, t) : e.projectSlug === t).map((e) => ({
+	return Array.from(i.values()).filter((e) => e.projectSlug === void 0 ? kr(e, t) : e.projectSlug === t).map((e) => ({
 		key: e.key,
-		name: e.name ?? Fr(e.key),
+		name: e.name ?? Nr(e.key),
 		image: e.image ?? "Unknown",
 		status: e.status ?? "Unavailable",
 		state: e.state ?? "unknown",
@@ -944,8 +942,8 @@ var T = {
 		memoryCurrentBytes: e.memoryCurrentBytes,
 		memoryLimitBytes: e.memoryLimitBytes
 	})).sort((e, t) => Number(t.running) - Number(e.running) || t.cpuPercent - e.cpuPercent || t.memoryBytes - e.memoryBytes || e.name.localeCompare(t.name));
-}, St = (e, t, n) => {
-	let r = Tr(U(e, [
+}, bt = (e, t, n) => {
+	let r = Cr(U(e, [
 		"project_slug",
 		"project",
 		"ProjectSlug",
@@ -965,11 +963,11 @@ var T = {
 	]) ?? J(i ?? U(e, ["container_id", "ContainerID"]) ?? `container_${n}`);
 	return {
 		key: a,
-		name: i ?? Fr(a),
+		name: i ?? Nr(a),
 		image: U(e, ["image", "Image"]) ?? "Unknown",
 		status: U(e, ["status", "Status"]) ?? "Unavailable",
 		state: U(e, ["state", "State"]) ?? "unknown",
-		running: Qn(e, ["running", "Running"]) ?? U(e, ["state", "State"])?.toLowerCase() === "running",
+		running: Xn(e, ["running", "Running"]) ?? U(e, ["state", "State"])?.toLowerCase() === "running",
 		cpuPercent: W(e, [
 			"cpu_usage_percent",
 			"cpuPercent",
@@ -993,21 +991,21 @@ var T = {
 			"MemoryLimitBytes"
 		])
 	};
-}, Ct = (e, t) => {
+}, xt = (e, t) => {
 	let n = [];
 	return H(e[t ?? ""], "cpu_cores").forEach((e, t) => {
 		let r = U(e, ["name"]) ?? `cpu${t}`, i = W(e, ["usage_percent", "UsagePercent"]);
 		i !== void 0 && n.push({
 			key: J(r) || `cpu_${t}`,
-			name: xr(r),
+			name: yr(r),
 			usagePercent: i,
 			currentMHz: W(e, ["current_mhz", "CurrentMHz"]),
 			minMHz: W(e, ["min_mhz", "MinMHz"]),
 			maxMHz: W(e, ["max_mhz", "MaxMHz"]),
 			governor: U(e, ["governor", "Governor"])
 		});
-	}), n.sort(Sr);
-}, wt = (e, t, n, r) => {
+	}), n.sort(br);
+}, St = (e, t, n, r) => {
 	let i = e[t ?? ""], a = V(i, "memory_total_bytes") ?? n, o = V(i, "memory_used_bytes") ?? r, s = V(i, "memory_buffers_bytes"), c = V(i, "memory_cached_bytes"), l = V(i, "swap_used_bytes"), u = V(i, "swap_total_bytes");
 	return [
 		{
@@ -1045,14 +1043,14 @@ var T = {
 			valueBytes: u
 		}]
 	];
-}, Tt = (e, t) => {
+}, Ct = (e, t) => {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of t) H(e[r], "engines").forEach((e, t) => {
 		let r = U(e, ["name", "Name"]), i = W(e, ["busy_percent", "BusyPercent"]);
 		if (!r || i === void 0) return;
 		let a = J(r) || `engine_${t}`, o = {
 			key: a,
-			label: Cr(r),
+			label: xr(r),
 			busyPercent: i,
 			semaPercent: W(e, ["sema_percent", "SemaPercent"]),
 			waitPercent: W(e, ["wait_percent", "WaitPercent"])
@@ -1060,7 +1058,7 @@ var T = {
 		(!s || o.busyPercent > s.busyPercent) && n.set(a, o);
 	});
 	return Array.from(n.values()).sort((e, t) => t.busyPercent - e.busyPercent || e.label.localeCompare(t.label));
-}, Et = (e, t) => {
+}, wt = (e, t) => {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of t) H(e[r], "stats").forEach((e, t) => {
 		let r = W(e, ["value", "Value"]);
@@ -1068,30 +1066,30 @@ var T = {
 		let i = U(e, ["key", "Key"]) ?? `stat_${t}`;
 		n.set(i, {
 			key: i,
-			label: U(e, ["label", "Label"]) ?? wr(i),
+			label: U(e, ["label", "Label"]) ?? Sr(i),
 			value: r,
 			unit: U(e, ["unit", "Unit"])
 		});
 	});
 	return Array.from(n.values());
-}, Dt = (e, t) => {
-	let n = H(t, "top_processes").map((e, t) => Ot(e, t)).filter((e) => e !== null);
-	if (n.length > 0) return kt(n);
+}, Tt = (e, t) => {
+	let n = H(t, "top_processes").map((e, t) => Et(e, t)).filter((e) => e !== null);
+	if (n.length > 0) return Dt(n);
 	let r = /* @__PURE__ */ new Map();
 	for (let [t, n] of D(e)) {
-		let e = ot.exec(t), i = e?.[2], a = G(n.state), o = B(n, "name"), s = V(n, "process_count"), c = V(n, "cpu_time_seconds"), l = V(n, "cpu_usage_percent"), u = V(n, "memory_usage_bytes");
-		if (!(s !== void 0 || c !== void 0 || o !== void 0 && br(n).includes("process") && l !== void 0 && u !== void 0 || e !== null)) continue;
+		let e = it.exec(t), i = e?.[2], a = G(n.state), o = B(n, "name"), s = V(n, "process_count"), c = V(n, "cpu_time_seconds"), l = V(n, "cpu_usage_percent"), u = V(n, "memory_usage_bytes");
+		if (!(s !== void 0 || c !== void 0 || o !== void 0 && vr(n).includes("process") && l !== void 0 && u !== void 0 || e !== null)) continue;
 		let d = J(o ?? e?.[1] ?? t), f = r.get(d) ?? {
 			key: d,
-			name: o ?? yr(n, "", "") ?? Fr(e?.[1] ?? d),
+			name: o ?? _r(n, "", "") ?? Nr(e?.[1] ?? d),
 			processCount: 0,
 			cpuPercent: 0,
 			memoryBytes: 0
 		};
 		f.name = o ?? f.name, f.processCount = Math.round(s ?? (i === "process_count" ? a : void 0) ?? f.processCount), f.cpuPercent = l ?? (i === "cpu_usage_percent" ? a : void 0) ?? f.cpuPercent, f.memoryBytes = u ?? (i === "memory_usage_bytes" ? a : void 0) ?? f.memoryBytes, f.cpuTimeSeconds = c ?? (i === "cpu_time_seconds" ? a : void 0) ?? f.cpuTimeSeconds, r.set(d, f);
 	}
-	return kt(Array.from(r.values()));
-}, Ot = (e, t) => {
+	return Dt(Array.from(r.values()));
+}, Et = (e, t) => {
 	let n = U(e, ["name", "Name"]), r = W(e, [
 		"cpu_usage_percent",
 		"cpu_percent",
@@ -1105,55 +1103,55 @@ var T = {
 	let a = J(n ?? `process_${t}`);
 	return {
 		key: a,
-		name: n ?? Fr(a),
+		name: n ?? Nr(a),
 		processCount: Math.round(W(e, ["process_count", "ProcessCount"]) ?? 0),
 		cpuPercent: r ?? 0,
 		memoryBytes: i ?? 0,
 		cpuTimeSeconds: W(e, ["cpu_time_seconds", "CPUTimeSeconds"])
 	};
-}, kt = (e) => e.sort((e, t) => t.cpuPercent - e.cpuPercent || t.memoryBytes - e.memoryBytes || t.processCount - e.processCount || e.name.localeCompare(t.name)).slice(0, 10), At = (e, t) => {
+}, Dt = (e) => e.sort((e, t) => t.cpuPercent - e.cpuPercent || t.memoryBytes - e.memoryBytes || t.processCount - e.processCount || e.name.localeCompare(t.name)).slice(0, 10), Ot = (e, t) => {
 	if (e.length === 0) return [];
 	let n = /* @__PURE__ */ new Map();
 	return t.filter((e) => !!e.diskSlug).forEach((e) => {
 		let t = e.diskSlug;
-		for (let r of [t, e.deviceName ?? ""].flatMap(Nr)) n.set(r, t);
-	}), Array.from(new Set(e.flatMap((e) => Nr(e)).map((e) => n.get(e)).filter((e) => !!e)));
-}, jt = (e, t, n, r) => {
-	let i = gn(e, t, n, "rx"), a = gn(e, t, n, "tx"), o = z(e, i), s = z(e, a), c = z(e, gn(e, t, n, "speed")), l = _n(e, t, n);
+		for (let r of [t, e.deviceName ?? ""].flatMap(jr)) n.set(r, t);
+	}), Array.from(new Set(e.flatMap((e) => jr(e)).map((e) => n.get(e)).filter((e) => !!e)));
+}, kt = (e, t, n, r) => {
+	let i = mn(e, t, n, "rx"), a = mn(e, t, n, "tx"), o = z(e, i), s = z(e, a), c = z(e, mn(e, t, n, "speed")), l = hn(e, t, n);
 	return o === void 0 && s === void 0 && c === void 0 && !l ? null : {
-		name: Vr(n),
-		status: er(e[l ?? ""]) ? "up" : "down",
+		name: zr(n),
+		status: Qn(e[l ?? ""]) ? "up" : "down",
 		linkSpeedMbps: c ?? void 0,
-		temperatureCelsius: An(r, n),
+		temperatureCelsius: On(r, n),
 		downloadBps: (o ?? 0) * 8,
 		uploadBps: (s ?? 0) * 8
 	};
-}, Mt = (e, t, n, r) => {
-	let i = z(e, vn(e, t, n, "speed")), a = yn(e, t, n), o = nn(e, t, n);
+}, At = (e, t, n, r) => {
+	let i = z(e, gn(e, t, n, "speed")), a = _n(e, t, n), o = en(e, t, n);
 	return i === void 0 && !a ? null : {
-		name: Vr(n),
-		status: er(e[a ?? ""]) ? "up" : "down",
+		name: zr(n),
+		status: Qn(e[a ?? ""]) ? "up" : "down",
 		linkSpeedMbps: i ?? void 0,
-		temperatureCelsius: An(r, n),
+		temperatureCelsius: On(r, n),
 		downloadBps: o / 2,
 		uploadBps: o / 2
 	};
-}, Nt = (e, t) => Xt(e, t).map((n) => {
-	let r = pn(e, t, n, "used"), i = pn(e, t, n, "free"), a = z(e, r), o = z(e, i);
+}, jt = (e, t) => Jt(e, t).map((n) => {
+	let r = dn(e, t, n, "used"), i = dn(e, t, n, "free"), a = z(e, r), o = z(e, i);
 	return a === void 0 || o === void 0 ? null : {
 		slug: n,
-		name: yr(e[r ?? ""], "Used", "") ?? Pr(n),
+		name: _r(e[r ?? ""], "Used", "") ?? Mr(n),
 		usedBytes: a,
 		freeBytes: o,
 		totalBytes: a + o,
-		readOnly: er(e[mn(e, t, n) ?? ""])
+		readOnly: Qn(e[fn(e, t, n) ?? ""])
 	};
-}).filter((e) => e !== null).sort((e, t) => e.name.localeCompare(t.name)), Pt = (e, t) => {
-	let n = on(e, t), r = [];
+}).filter((e) => e !== null).sort((e, t) => e.name.localeCompare(t.name)), Mt = (e, t) => {
+	let n = rn(e, t), r = [];
 	for (let i of n) {
-		let n = I(e, t, i, "size"), a = z(e, n), o = z(e, I(e, t, i, "degraded")) ?? 0, s = z(e, I(e, t, i, "active")), c = z(e, I(e, t, i, "total")), l = z(e, I(e, t, i, "sync")), u = hn(e, t, i, "level"), d = Jn(e, u);
+		let n = I(e, t, i, "size"), a = z(e, n), o = z(e, I(e, t, i, "degraded")) ?? 0, s = z(e, I(e, t, i, "active")), c = z(e, I(e, t, i, "total")), l = z(e, I(e, t, i, "sync")), u = pn(e, t, i, "level"), d = Kn(e, u);
 		if (a === void 0 && s === void 0 && c === void 0 && l === void 0 && d === void 0) continue;
-		let f = Zn([
+		let f = Yn([
 			e[n ?? ""],
 			e[u ?? ""],
 			e[I(e, t, i, "active") ?? ""],
@@ -1162,7 +1160,7 @@ var T = {
 		], "members");
 		r.push({
 			slug: i,
-			name: yr(e[n ?? ""], "Size", "") ?? yr(e[u ?? ""], "Level", "") ?? i.toUpperCase(),
+			name: _r(e[n ?? ""], "Size", "") ?? _r(e[u ?? ""], "Level", "") ?? i.toUpperCase(),
 			sizeBytes: a ?? 0,
 			degradedDisks: Math.round(o),
 			activeDisks: s === void 0 ? void 0 : Math.round(s),
@@ -1173,7 +1171,7 @@ var T = {
 		});
 	}
 	return r.sort((e, t) => e.name.localeCompare(t.name));
-}, Ft = (e, t) => N(e, `hostRootEntries:${t}`, () => D(e).filter(([e]) => Gn(e, t))), It = (e, t) => N(e, `temperatures:${t}`, () => {
+}, Nt = (e, t) => N(e, `hostRootEntries:${t}`, () => D(e).filter(([e]) => Un(e, t))), Pt = (e, t) => N(e, `temperatures:${t}`, () => {
 	let n = [
 		`sensor.ugos_bridge_host_${t}_`,
 		`sensor.${t}_`,
@@ -1188,11 +1186,11 @@ var T = {
 			value: n
 		};
 	}).filter((e) => e !== null);
-}), Lt = (e, t) => {
+}), Ft = (e, t) => {
 	if (!t || !e.startsWith("sensor.")) return !1;
-	let n = nr(t)?.toLowerCase();
+	let n = er(t)?.toLowerCase();
 	return n !== void 0 && n !== "rpm" ? !1 : n === "rpm" || /_fan_speed(?:_rpm)?(?:_\d+)?$/.test(e) || /\bfan speed\b/i.test(q(t)) || Object.hasOwn(t.attributes, "fan_speed_rpm");
-}, Rt = (e, t, n) => {
+}, It = (e, t, n) => {
 	let r = B(t, "device_type");
 	if (r !== void 0 && r.toLowerCase() !== "host") return !1;
 	let i = B(t, "host");
@@ -1207,7 +1205,7 @@ var T = {
 		let t = e.slice(n.length + 1).replace(RegExp(`^${Y(n)}_`), "");
 		return c.test(t);
 	});
-}, zt = (e) => {
+}, Lt = (e) => {
 	let t = J(e), n = /(?:^|_)cpu_?fan(?:_?(\d+))?(?:_|$)/.exec(t);
 	if (n) return {
 		group: "cpu",
@@ -1218,13 +1216,13 @@ var T = {
 		group: "system",
 		label: `${r[1] === "chassis" ? "Chassis" : r[1] === "case" ? "Case" : "System"} Fan${r[2] ? ` ${r[2]}` : ""}`
 	};
-}, Bt = (e, t) => {
+}, Rt = (e, t) => {
 	let n = {
 		cpu: [],
 		system: []
 	};
 	for (let [r, i] of D(e)) {
-		if (!Lt(r, i) || !Rt(r, i, t)) continue;
+		if (!Ft(r, i) || !It(r, i, t)) continue;
 		let e = G(i.state.trim());
 		if (e === void 0 || e < 0) continue;
 		let a = [
@@ -1233,7 +1231,7 @@ var T = {
 			B(i, "sensor"),
 			q(i),
 			r
-		].map((e) => e ? zt(e) : void 0).find((e) => e !== void 0);
+		].map((e) => e ? Lt(e) : void 0).find((e) => e !== void 0);
 		a && n[a.group].push({
 			key: r,
 			label: a.label,
@@ -1242,17 +1240,17 @@ var T = {
 	}
 	for (let e of Object.values(n)) e.sort((e, t) => e.label.localeCompare(t.label, "en", { numeric: !0 }) || e.key.localeCompare(t.key));
 	return n;
-}, Vt = (e, t) => N(e, `hostSlug:${t ?? ""}`, () => {
+}, zt = (e, t) => N(e, `hostSlug:${t ?? ""}`, () => {
 	if (t) {
-		let n = Ht(t);
-		if (In(e, n) || Ln(e, n)) return n;
+		let n = Bt(t);
+		if (Pn(e, n) || Fn(e, n)) return n;
 	}
-	let n = Rn(e), r = n[0];
+	let n = In(e), r = n[0];
 	if (!r) return null;
-	if (!t) return n.find((t) => !zn(e, t)) ?? r;
-	let i = Ht(t);
+	if (!t) return n.find((t) => !Ln(e, t)) ?? r;
+	let i = Bt(t);
 	return n.find((e) => e === i) ?? r;
-}), Ht = (e) => {
+}), Bt = (e) => {
 	let t = J(e);
 	for (let e of ["sensor_", "binary_sensor_"]) if (t.startsWith(e)) {
 		t = t.slice(e.length);
@@ -1269,43 +1267,43 @@ var T = {
 		"_uptime_seconds"
 	]) if (t.endsWith(e)) return t.slice(0, -e.length);
 	return t;
-}, Ut = (e, t, n) => Dr(yr(e[F(e, t, "cpu") ?? ""], "CPU", "") ?? n?.trim() ?? Fr(t)), Wt = (e, t) => {
+}, Vt = (e, t, n) => Tr(_r(e[F(e, t, "cpu") ?? ""], "CPU", "") ?? n?.trim() ?? Nr(t)), Ht = (e, t) => {
 	if (t?.ipEntity) {
 		let n = e[t.ipEntity]?.state;
 		if (n && n !== "unknown" && n !== "unavailable") return n;
 	}
 	return t?.ipAddress?.trim() || "Unavailable";
-}, Gt = (e, t, n) => n && n > 0 ? n : t > 0 ? Math.max(e, Math.round(e / (t / 100))) : e, Kt = (e, t) => {
+}, Ut = (e, t, n) => n && n > 0 ? n : t > 0 ? Math.max(e, Math.round(e / (t / 100))) : e, Wt = (e, t) => {
 	if (t && t.length > 0) {
-		let n = e.filter((e) => Tn(e.slug, e.name, t));
+		let n = e.filter((e) => Cn(e.slug, e.name, t));
 		if (n.length > 0) return n;
 	}
 	let n = e.filter((e) => e.name !== "/");
 	return n.length > 0 ? n : e;
-}, qt = (e, t) => {
+}, Gt = (e, t) => {
 	if (!t || t.length === 0) return e.filter((e) => e !== "lo");
 	let n = t.map((e) => J(e)), r = e.filter((e) => n.includes(J(e)));
 	return r.length > 0 ? r : e;
-}, Jt = (e) => N(e, "projectSlugs", () => {
-	let t = E(e).map((e) => Ze.exec(e)?.[1]).filter((e) => !!e), n = dt(e, "sensor.compose_project_").map(([, e]) => gr(e)).filter((e) => !!e), r = D(e).filter(([e, t]) => e.startsWith("sensor.") && (B(t, "project_slug") !== void 0 || B(t, "project") !== void 0)).map(([, e]) => Tr(B(e, "project_slug") ?? B(e, "project"))).filter((e) => !!e);
+}, Kt = (e) => N(e, "projectSlugs", () => {
+	let t = E(e).map((e) => Ye.exec(e)?.[1]).filter((e) => !!e), n = lt(e, "sensor.compose_project_").map(([, e]) => mr(e)).filter((e) => !!e), r = D(e).filter(([e, t]) => e.startsWith("sensor.") && (B(t, "project_slug") !== void 0 || B(t, "project") !== void 0)).map(([, e]) => Cr(B(e, "project_slug") ?? B(e, "project"))).filter((e) => !!e);
 	return Array.from(/* @__PURE__ */ new Set([
 		...t,
 		...n,
 		...r
 	])).sort();
-}), Yt = (e, t, n) => N(e, `diskSlugs:${t}:${n}`, () => {
-	let r = Kn(e, t, n, "disk", or), i = [
+}), qt = (e, t, n) => N(e, `diskSlugs:${t}:${n}`, () => {
+	let r = Wn(e, t, n, "disk", ir), i = [
 		...R(e, RegExp(`^sensor\\.${Y(n)}_disk_(.+?)_size_bytes$`)),
 		...R(e, /^sensor\.ugos_bridge_disk_(.+?)_size_bytes$/),
 		...R(e, RegExp(`^sensor\\.${Y(n)}_disk_(.+?)_(?:size_bytes|read_bytes_per_second|write_bytes_per_second|busy_percent|model|vendor|serial|media_type)(?:_\\d+)?$`))
 	], a = Array.from(/* @__PURE__ */ new Set([...r, ...i])).sort();
 	if (a.length > 0) return a;
-	let o = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_disk_([^_]+)_`))?.[1]).filter((e) => !!e), s = O(e).map((e) => rr(e, t, [
+	let o = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_disk_([^_]+)_`))?.[1]).filter((e) => !!e), s = O(e).map((e) => tr(e, t, [
 		"Size",
 		"Busy",
 		"Read Throughput",
 		"Write Throughput"
-	])).filter((e) => e !== void 0 && or(e)), c = O(e).filter((e) => V(e, "size_bytes") !== void 0 || V(e, "read_bytes_per_second") !== void 0 || V(e, "write_bytes_per_second") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => or(e));
+	])).filter((e) => e !== void 0 && ir(e)), c = O(e).filter((e) => V(e, "size_bytes") !== void 0 || V(e, "read_bytes_per_second") !== void 0 || V(e, "write_bytes_per_second") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => ir(e));
 	return Array.from(/* @__PURE__ */ new Set([
 		...r,
 		...i,
@@ -1313,32 +1311,32 @@ var T = {
 		...s,
 		...c
 	])).sort();
-}), Xt = (e, t) => N(e, `filesystemSlugs:${t}`, () => {
+}), Jt = (e, t) => N(e, `filesystemSlugs:${t}`, () => {
 	let n = [
 		...R(e, RegExp(`^sensor\\.ugos_bridge_host_${Y(t)}_filesystem_(.+?)_used_bytes$`)),
 		...R(e, /^sensor\.ugos_bridge_filesystem_(.+?)_used_bytes$/),
 		...R(e, RegExp(`^(?:sensor|binary_sensor)\\.ugos_bridge_host_${Y(t)}_filesystem_(.+?)_(?:used_bytes|free_bytes|used_percent|read_only)(?:_\\d+)?$`))
 	], r = RegExp(`^(?:sensor|binary_sensor)\\.${Y(t)}_filesystem_(.+?)_(?:used_bytes|free_bytes|used_percent|read_only|used|free)(?:_\\d+)?$`), i = D(e).map(([e, n]) => {
 		let i = r.exec(e)?.[1];
-		return i ? ir(n, t) ?? J(B(n, "name") ?? i) : void 0;
-	}).filter((e) => !!e), a = O(e).map((e) => ir(e, t)).filter((e) => !!e), o = O(e).filter((e) => V(e, "used_bytes") !== void 0 || V(e, "free_bytes") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => !!e);
+		return i ? nr(n, t) ?? J(B(n, "name") ?? i) : void 0;
+	}).filter((e) => !!e), a = O(e).map((e) => nr(e, t)).filter((e) => !!e), o = O(e).filter((e) => V(e, "used_bytes") !== void 0 || V(e, "free_bytes") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => !!e);
 	return Array.from(/* @__PURE__ */ new Set([
 		...n,
 		...i,
 		...a,
 		...o
 	])).sort();
-}), Zt = (e, t, n) => N(e, `networkSlugs:${t}:${n}`, () => {
-	let r = Kn(e, t, n, "network", lr), i = [
+}), Yt = (e, t, n) => N(e, `networkSlugs:${t}:${n}`, () => {
+	let r = Wn(e, t, n, "network", sr), i = [
 		...R(e, RegExp(`^sensor\\.${Y(n)}_network_(.+?)_rx_bytes_per_second$`)),
 		...R(e, /^sensor\.ugos_bridge_network_(.+?)_rx_bytes_per_second$/),
 		...R(e, RegExp(`^(?:sensor|binary_sensor)\\.${Y(n)}_network_(.+?)_(?:rx_bytes_per_second|tx_bytes_per_second|speed_mbps|carrier)(?:_\\d+)?$`))
-	], a = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_network_([^_]+)_`))?.[1]).filter((e) => !!e), o = O(e).map((e) => rr(e, t, [
+	], a = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_network_([^_]+)_`))?.[1]).filter((e) => !!e), o = O(e).map((e) => tr(e, t, [
 		"RX Throughput",
 		"TX Throughput",
 		"Link Speed",
 		"Carrier"
-	])).filter((e) => e !== void 0 && lr(e)), s = O(e).filter((e) => V(e, "rx_bytes_per_second") !== void 0 || V(e, "tx_bytes_per_second") !== void 0 || V(e, "speed_mbps") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => lr(e));
+	])).filter((e) => e !== void 0 && sr(e)), s = O(e).filter((e) => V(e, "rx_bytes_per_second") !== void 0 || V(e, "tx_bytes_per_second") !== void 0 || V(e, "speed_mbps") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => sr(e));
 	return Array.from(/* @__PURE__ */ new Set([
 		...r,
 		...i,
@@ -1346,19 +1344,19 @@ var T = {
 		...o,
 		...s
 	])).sort();
-}), Qt = (e, t, n) => N(e, `bondSlugs:${t}:${n}`, () => {
-	let r = Kn(e, t, n, "bond", cr), i = [
+}), Xt = (e, t, n) => N(e, `bondSlugs:${t}:${n}`, () => {
+	let r = Wn(e, t, n, "bond", or), i = [
 		...R(e, RegExp(`^sensor\\.${Y(n)}_bond_(.+?)_speed_mbps$`)),
 		...R(e, /^sensor\.ugos_bridge_bond_(.+?)_speed_mbps$/),
 		...R(e, RegExp(`^(?:sensor|binary_sensor)\\.${Y(n)}_bond_(.+?)_(?:speed_mbps|mode|active_slave|mii_status|slave_count|carrier)(?:_\\d+)?$`))
-	], a = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_bond_([^_]+)_`))?.[1]).filter((e) => !!e), o = O(e).map((e) => rr(e, t, [
+	], a = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_bond_([^_]+)_`))?.[1]).filter((e) => !!e), o = O(e).map((e) => tr(e, t, [
 		"Link Speed",
 		"Mode",
 		"Active Slave",
 		"MII Status",
 		"Slave Count",
 		"Carrier"
-	])).filter((e) => e !== void 0 && cr(e)), s = O(e).filter((e) => B(e, "mode") !== void 0 || B(e, "active_slave") !== void 0 || V(e, "speed_mbps") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => cr(e));
+	])).filter((e) => e !== void 0 && or(e)), s = O(e).filter((e) => B(e, "mode") !== void 0 || B(e, "active_slave") !== void 0 || V(e, "speed_mbps") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => or(e));
 	return Array.from(/* @__PURE__ */ new Set([
 		...r,
 		...i,
@@ -1366,17 +1364,17 @@ var T = {
 		...o,
 		...s
 	])).sort();
-}), $t = (e, t) => {
+}), Zt = (e, t) => {
 	if (t && t.length > 0) return e;
 	let n = e.filter((e) => /^(bond\d+|eth\d+)$/i.test(e));
 	return n.length > 0 ? n : e;
-}, en = (e) => [...e].filter((e) => /^(bond\d+|eth\d+)$/i.test(e)).sort((e, t) => tn(e) - tn(t) || e.localeCompare(t)).slice(0, 3), tn = (e) => {
+}, Qt = (e) => [...e].filter((e) => /^(bond\d+|eth\d+)$/i.test(e)).sort((e, t) => $t(e) - $t(t) || e.localeCompare(t)).slice(0, 3), $t = (e) => {
 	let t = e.toLowerCase();
 	return t.startsWith("bond") ? 0 : t.startsWith("eth") ? 1 : 2;
-}, nn = (e, t, n) => {
-	let r = z(e, gn(e, t, n, "rx")), i = z(e, gn(e, t, n, "tx"));
+}, en = (e, t, n) => {
+	let r = z(e, mn(e, t, n, "rx")), i = z(e, mn(e, t, n, "tx"));
 	return ((r ?? 0) + (i ?? 0)) * 8;
-}, rn = (e, t) => {
+}, tn = (e, t) => {
 	let n = e.toLowerCase();
 	if (n.startsWith("bond")) return T.cyan;
 	if (n === "eth0") return T.good;
@@ -1387,24 +1385,24 @@ var T = {
 		T.blue
 	];
 	return r[t % r.length] ?? T.softBlue;
-}, an = (e, t, n) => N(e, `gpuSlugs:${t}:${n}`, () => {
-	let r = Kn(e, t, n, "gpu", (e) => !!e), i = [...R(e, RegExp(`^sensor\\.${Y(n)}_gpu_(.+?)_(?:busy_percent|busy|current_mhz|current_frequency|max_mhz|max_frequency)(?:_\\d+)?$`)), ...R(e, /^sensor\.ugos_bridge_gpu_(.+?)_(?:busy_percent|busy|current_mhz|current_frequency|max_mhz|max_frequency)(?:_\d+)?$/)], a = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_gpu_([^_]+)_`))?.[1]).filter((e) => !!e), o = O(e).filter((e) => H(e, "engines").length > 0 || H(e, "stats").length > 0 || V(e, "busy_percent") !== void 0 || V(e, "current_mhz") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => !!e);
+}, nn = (e, t, n) => N(e, `gpuSlugs:${t}:${n}`, () => {
+	let r = Wn(e, t, n, "gpu", (e) => !!e), i = [...R(e, RegExp(`^sensor\\.${Y(n)}_gpu_(.+?)_(?:busy_percent|busy|current_mhz|current_frequency|max_mhz|max_frequency)(?:_\\d+)?$`)), ...R(e, /^sensor\.ugos_bridge_gpu_(.+?)_(?:busy_percent|busy|current_mhz|current_frequency|max_mhz|max_frequency)(?:_\d+)?$/)], a = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_gpu_([^_]+)_`))?.[1]).filter((e) => !!e), o = O(e).filter((e) => H(e, "engines").length > 0 || H(e, "stats").length > 0 || V(e, "busy_percent") !== void 0 || V(e, "current_mhz") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => !!e);
 	return Array.from(/* @__PURE__ */ new Set([
 		...r,
 		...i,
 		...a,
 		...o
 	])).sort();
-}), on = (e, t) => N(e, `arraySlugs:${t}`, () => {
-	let n = Kn(e, t, `ugos_bridge_host_${t}`, "array", sr), r = [
+}), rn = (e, t) => N(e, `arraySlugs:${t}`, () => {
+	let n = Wn(e, t, `ugos_bridge_host_${t}`, "array", ar), r = [
 		...R(e, RegExp(`^sensor\\.ugos_bridge_host_${Y(t)}_array_(.+?)_size_bytes$`)),
 		...R(e, /^sensor\.ugos_bridge_array_(.+?)_size_bytes$/),
 		...R(e, RegExp(`^(?:sensor|binary_sensor)\\.ugos_bridge_host_${Y(t)}_array_(.+?)_(?:size_bytes|degraded_disks|active_disks|total_disks|sync_completed_percent|level|degraded)(?:_\\d+)?$`))
-	], i = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_array_([^_]+)_`))?.[1]).filter((e) => !!e), a = O(e).map((e) => rr(e, t, [
+	], i = E(e).map((e) => e.match(RegExp(`^sensor\\.${Y(t)}_array_([^_]+)_`))?.[1]).filter((e) => !!e), a = O(e).map((e) => tr(e, t, [
 		"Size",
 		"Degraded Disks",
 		"Sync Progress"
-	])).filter((e) => e !== void 0 && sr(e)), o = O(e).filter((e) => V(e, "size_bytes") !== void 0 || B(e, "level") !== void 0 || V(e, "degraded_disks") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => sr(e));
+	])).filter((e) => e !== void 0 && ar(e)), o = O(e).filter((e) => V(e, "size_bytes") !== void 0 || B(e, "level") !== void 0 || V(e, "degraded_disks") !== void 0).map((e) => J(B(e, "name") ?? "")).filter((e) => ar(e));
 	return Array.from(/* @__PURE__ */ new Set([
 		...n,
 		...r,
@@ -1423,7 +1421,7 @@ var T = {
 		uptime: `sensor.ugos_bridge_host_${t}_uptime_seconds`
 	};
 	if (e[r[n]]) return r[n];
-	let i = Ft(e, t);
+	let i = Nt(e, t);
 	switch (n) {
 		case "cpu": return L(i, {
 			entityIncludes: ["_cpu"],
@@ -1461,40 +1459,40 @@ var T = {
 			unit: "s"
 		});
 	}
-}), sn = (e, t, n) => {
-	let r = F(e, t, n), i = st[n], a = [
+}), an = (e, t, n) => {
+	let r = F(e, t, n), i = at[n], a = [
 		r ? e[r] : void 0,
 		e[F(e, t, "cpu") ?? ""],
 		e[F(e, t, "memoryUsedBytes") ?? ""]
 	];
 	for (let r of a) {
 		let a = V(r, i);
-		if (un(e, t, n, a)) return a;
+		if (cn(e, t, n, a)) return a;
 	}
-	for (let [, r] of Ft(e, t)) {
+	for (let [, r] of Nt(e, t)) {
 		let a = V(r, i);
-		if (un(e, t, n, a)) return a;
+		if (cn(e, t, n, a)) return a;
 	}
 	let o = z(e, r);
-	return un(e, t, n, o) ? o : void 0;
-}, cn = (e, t) => {
-	let n = F(e, t, "load1"), r = e[n ?? ""], i = sn(e, t, "load1") ?? 0, a = nr(r) === "%" || ln(n, r), o = a ? i : i * 100;
+	return cn(e, t, n, o) ? o : void 0;
+}, on = (e, t) => {
+	let n = F(e, t, "load1"), r = e[n ?? ""], i = an(e, t, "load1") ?? 0, a = er(r) === "%" || sn(n, r), o = a ? i : i * 100;
 	return {
 		value: i,
-		valuePercent: Pn(o),
-		valueText: a ? Fn(i) : i.toFixed(2),
+		valuePercent: Mn(o),
+		valueText: a ? Nn(i) : i.toFixed(2),
 		unit: a ? "percent" : "load",
-		statusText: a ? Nn(o) : Mn(i)
+		statusText: a ? jn(o) : An(i)
 	};
-}, ln = (e, t) => {
-	let n = e?.toLowerCase() ?? "", r = br(t);
+}, sn = (e, t) => {
+	let n = e?.toLowerCase() ?? "", r = vr(t);
 	return n.endsWith("_load_1") || n.includes("_load_1m") || r.includes("load 1m") || r.includes("load (1m)");
-}, un = (e, t, n, r) => {
+}, cn = (e, t, n, r) => {
 	if (r === void 0 || !Number.isFinite(r) || r < 0) return !1;
 	if (n !== "load1") return !0;
-	let i = e[F(e, t, "cpu") ?? ""], a = H(i, "cpu_cores").length;
-	return r <= Math.max(a * 64, 1024);
-}, dn = (e, t, n, r) => P(e, `diskMetric:${t}:${n}:${r}`, () => {
+	let i = H(e[F(e, t, "cpu") ?? ""], "cpu_cores").length;
+	return r <= Math.max(i * 64, 1024);
+}, ln = (e, t, n, r) => P(e, `diskMetric:${t}:${n}:${r}`, () => {
 	let i = A(e, {
 		size: [`sensor.ugos_bridge_host_${t}_disk_${n}_size_bytes`, `sensor.ugos_bridge_disk_${n}_size_bytes`],
 		temperature: [`sensor.ugos_bridge_host_${t}_disk_${n}_temperature_celsius`, `sensor.ugos_bridge_disk_${n}_temperature_celsius`],
@@ -1531,7 +1529,7 @@ var T = {
 		entityIncludes: [],
 		friendlyIncludes: [n, ...o.friendlyIncludes]
 	});
-}), fn = (e, t, n, r) => P(e, `diskTextMetric:${t}:${n}:${r}`, () => {
+}), un = (e, t, n, r) => P(e, `diskTextMetric:${t}:${n}:${r}`, () => {
 	let i = A(e, {
 		model: [`sensor.ugos_bridge_host_${t}_disk_${n}_model`, `sensor.ugos_bridge_disk_${n}_model`],
 		vendor: [`sensor.ugos_bridge_host_${t}_disk_${n}_vendor`, `sensor.ugos_bridge_disk_${n}_vendor`],
@@ -1556,7 +1554,7 @@ var T = {
 		entityIncludes: [],
 		friendlyIncludes: [n, ...o.friendlyIncludes]
 	});
-}), pn = (e, t, n, r) => P(e, `filesystemMetric:${t}:${n}:${r}`, () => {
+}), dn = (e, t, n, r) => P(e, `filesystemMetric:${t}:${n}:${r}`, () => {
 	let i = A(e, {
 		used: [`sensor.ugos_bridge_host_${t}_filesystem_${n}_used_bytes`, `sensor.ugos_bridge_filesystem_${n}_used_bytes`],
 		free: [`sensor.ugos_bridge_host_${t}_filesystem_${n}_free_bytes`, `sensor.ugos_bridge_filesystem_${n}_free_bytes`]
@@ -1577,12 +1575,12 @@ var T = {
 		entityIncludes: [r],
 		friendlyIncludes: [r],
 		unit: "B"
-	}) : M(D(e).filter(([, e]) => ir(e, t) === n), {
+	}) : M(D(e).filter(([, e]) => nr(e, t) === n), {
 		entityIncludes: [r],
 		friendlyIncludes: [r],
 		unit: "B"
 	});
-}), mn = (e, t, n) => P(e, `filesystemReadonly:${t}:${n}`, () => {
+}), fn = (e, t, n) => P(e, `filesystemReadonly:${t}:${n}`, () => {
 	let r = A(e, [`binary_sensor.ugos_bridge_host_${t}_filesystem_${n}_read_only`, `binary_sensor.ugos_bridge_filesystem_${n}_read_only`]);
 	if (r) return r;
 	let i = k(e, [
@@ -1598,7 +1596,7 @@ var T = {
 	return a.length > 0 ? M(a, {
 		entityIncludes: ["read"],
 		friendlyIncludes: ["read", "only"]
-	}) : M(D(e).filter(([, e]) => ir(e, t) === n), {
+	}) : M(D(e).filter(([, e]) => nr(e, t) === n), {
 		entityIncludes: ["read"],
 		friendlyIncludes: ["read", "only"]
 	});
@@ -1640,7 +1638,7 @@ var T = {
 		entityIncludes: [],
 		friendlyIncludes: [n, ...o.friendlyIncludes]
 	});
-}), hn = (e, t, n, r) => P(e, `arrayTextMetric:${t}:${n}:${r}`, () => {
+}), pn = (e, t, n, r) => P(e, `arrayTextMetric:${t}:${n}:${r}`, () => {
 	let i = A(e, { level: [`sensor.ugos_bridge_host_${t}_array_${n}_level`, `sensor.ugos_bridge_array_${n}_level`] }[r]);
 	if (i) return i;
 	let a = k(e, [
@@ -1660,7 +1658,7 @@ var T = {
 		entityIncludes: [],
 		friendlyIncludes: [n, "level"]
 	});
-}), gn = (e, t, n, r) => P(e, `networkMetric:${t}:${n}:${r}`, () => {
+}), mn = (e, t, n, r) => P(e, `networkMetric:${t}:${n}:${r}`, () => {
 	let i = A(e, {
 		rx: [`sensor.ugos_bridge_host_${t}_network_${n}_rx_bytes_per_second`, `sensor.ugos_bridge_network_${n}_rx_bytes_per_second`],
 		tx: [`sensor.ugos_bridge_host_${t}_network_${n}_tx_bytes_per_second`, `sensor.ugos_bridge_network_${n}_tx_bytes_per_second`],
@@ -1687,7 +1685,7 @@ var T = {
 		entityIncludes: [],
 		friendlyIncludes: [n, ...o.friendlyIncludes]
 	});
-}), _n = (e, t, n) => P(e, `networkCarrier:${t}:${n}`, () => {
+}), hn = (e, t, n) => P(e, `networkCarrier:${t}:${n}`, () => {
 	let r = A(e, [`binary_sensor.ugos_bridge_host_${t}_network_${n}_carrier`, `binary_sensor.ugos_bridge_network_${n}_carrier`]);
 	if (r) return r;
 	let i = k(e, [
@@ -1703,11 +1701,11 @@ var T = {
 	return a.length > 0 ? M(a, {
 		entityIncludes: ["carrier"],
 		friendlyIncludes: ["carrier"]
-	}) : M(dt(e, "binary_sensor.").filter(([, e]) => K(e, [n, "carrier"])), {
+	}) : M(lt(e, "binary_sensor.").filter(([, e]) => K(e, [n, "carrier"])), {
 		entityIncludes: [],
 		friendlyIncludes: [n, "carrier"]
 	});
-}), vn = (e, t, n, r) => P(e, `bondMetric:${t}:${n}:${r}`, () => {
+}), gn = (e, t, n, r) => P(e, `bondMetric:${t}:${n}:${r}`, () => {
 	let i = A(e, {
 		speed: [`sensor.ugos_bridge_host_${t}_bond_${n}_speed_mbps`, `sensor.ugos_bridge_bond_${n}_speed_mbps`],
 		mode: [`sensor.ugos_bridge_host_${t}_bond_${n}_mode`, `sensor.ugos_bridge_bond_${n}_mode`],
@@ -1736,7 +1734,7 @@ var T = {
 		entityIncludes: [],
 		friendlyIncludes: [n, ...o.friendlyIncludes]
 	});
-}), yn = (e, t, n) => P(e, `bondCarrier:${t}:${n}`, () => {
+}), _n = (e, t, n) => P(e, `bondCarrier:${t}:${n}`, () => {
 	let r = A(e, [`binary_sensor.ugos_bridge_host_${t}_bond_${n}_carrier`, `binary_sensor.ugos_bridge_bond_${n}_carrier`]);
 	if (r) return r;
 	let i = k(e, [
@@ -1752,11 +1750,11 @@ var T = {
 	return a.length > 0 ? M(a, {
 		entityIncludes: ["carrier"],
 		friendlyIncludes: ["carrier"]
-	}) : M(dt(e, "binary_sensor.").filter(([, e]) => K(e, [n, "carrier"])), {
+	}) : M(lt(e, "binary_sensor.").filter(([, e]) => K(e, [n, "carrier"])), {
 		entityIncludes: [],
 		friendlyIncludes: [n, "carrier"]
 	});
-}), bn = (e, t, n, r, i) => P(e, `gpuMetric:${t}:${n}:${r}:${i}`, () => {
+}), vn = (e, t, n, r, i) => P(e, `gpuMetric:${t}:${n}:${r}:${i}`, () => {
 	let a = A(e, {
 		busy: [`sensor.${n}_gpu_${r}_busy_percent`, `sensor.ugos_bridge_gpu_${r}_busy_percent`],
 		current: [`sensor.${n}_gpu_${r}_current_mhz`, `sensor.ugos_bridge_gpu_${r}_current_mhz`],
@@ -1777,10 +1775,10 @@ var T = {
 		unit: "MHz"
 	};
 	return M(o, s) ?? M(j(e, "gpu", r), s);
-}), xn = (e, t, n, r, i) => {
-	let a = i.filter((t) => qn(e[t ?? ""])), o = Sn(e, t, n, r).filter(([, e]) => H(e, "engines").length > 0 || H(e, "stats").length > 0).map(([e]) => e);
+}), yn = (e, t, n, r, i) => {
+	let a = i.filter((t) => Gn(e[t ?? ""])), o = bn(e, t, n, r).filter(([, e]) => H(e, "engines").length > 0 || H(e, "stats").length > 0).map(([e]) => e);
 	return Array.from(/* @__PURE__ */ new Set([...a, ...o]));
-}, Sn = (e, t, n, r) => N(e, `gpuEntries:${t}:${n}:${r}`, () => {
+}, bn = (e, t, n, r) => N(e, `gpuEntries:${t}:${n}:${r}`, () => {
 	let i = k(e, [
 		`sensor.${n}_gpu_${r}_`,
 		`sensor.${t}_gpu_${r}_`,
@@ -1791,7 +1789,7 @@ var T = {
 		...a,
 		...o
 	]).entries());
-}), Cn = (e, t, n) => P(e, `projectMetric:${t}:${n}`, () => {
+}), xn = (e, t, n) => P(e, `projectMetric:${t}:${n}`, () => {
 	let r = {
 		cpu: `sensor.ugos_bridge_project_${t}_cpu_usage_percent`,
 		memory: `sensor.ugos_bridge_project_${t}_memory_usage_bytes`,
@@ -1819,26 +1817,26 @@ var T = {
 		entityIncludes: ["running"],
 		friendlyIncludes: ["running", "containers"]
 	};
-	return i.length > 0 ? L(i, a) : L(D(e).filter(([, e]) => gr(e) === t), a);
-}), wn = (e, t) => P(e, `projectPayload:${t}`, () => {
+	return i.length > 0 ? L(i, a) : L(D(e).filter(([, e]) => mr(e) === t), a);
+}), Sn = (e, t) => P(e, `projectPayload:${t}`, () => {
 	let n, r = -1;
 	for (let [i, a] of D(e)) {
-		if (!i.startsWith("sensor.") || Tr(B(a, "project_slug") ?? B(a, "project")) !== t) continue;
+		if (!i.startsWith("sensor.") || Cr(B(a, "project_slug") ?? B(a, "project")) !== t) continue;
 		let e = 0;
 		H(a, "containers").length > 0 && (e += 8), V(a, "total_containers") !== void 0 && (e += 4), V(a, "running_containers") !== void 0 && (e += 3), V(a, "memory_usage_bytes") !== void 0 && (e += 2), V(a, "cpu_usage_percent") !== void 0 && (e += 2), i.startsWith("sensor.compose_project_") && (e += 3), i.startsWith("sensor.ugos_bridge_project_") && (e += 3), (e > r || e === r && n !== void 0 && i.localeCompare(n) < 0 || n === void 0) && (n = i, r = e);
 	}
 	return n;
-}), Tn = (e, t, n) => {
+}), Cn = (e, t, n) => {
 	let r = J(e), i = J(t);
 	return n.some((e) => {
 		let t = J(e);
 		return t === r || t === i;
 	});
-}, En = (e, t) => e.samples.at(-1)?.key === t.key ? e : { samples: [...e.samples, t].slice(-21) }, Dn = (e, t, n) => {
+}, wn = (e, t) => e.samples.at(-1)?.key === t.key ? e : { samples: [...e.samples, t].slice(-21) }, Tn = (e, t, n) => {
 	if (e.length >= n) return e.slice(-21);
 	let r = Math.max(n - e.length, 0);
 	return [...Array.from({ length: r }, () => t), ...e];
-}, On = (e, t, n) => {
+}, En = (e, t, n) => {
 	let r = {
 		key: "initial",
 		timestampLabel: "",
@@ -1852,51 +1850,51 @@ var T = {
 		timestampLabel: e.timestampLabel,
 		totalsByInterface: Object.fromEntries(t.map((t) => [t, e.networkBpsBySlug[t] ?? 0]))
 	}));
-}, kn = (e, t) => {
+}, Dn = (e, t) => {
 	let n = e.find((e) => t.some((t) => e.label.includes(t)));
 	return n ? n.value : e.find((e) => !e.entityId.includes("_disk_"))?.value;
-}, An = (e, t) => {
+}, On = (e, t) => {
 	let n = t.toLowerCase(), r = e.find((e) => e.label.includes(n) && (e.label.includes("phy temperature") || e.label.includes("mac temperature")));
 	return r ? r.value : e.find((e) => e.label.includes(n))?.value;
-}, jn = (e) => e === void 0 ? "healthy" : e >= 55 ? "degraded" : e >= 48 ? "warning" : "healthy", Mn = (e) => e >= 3 ? "High" : e >= 1 ? "Busy" : "Good", Nn = (e) => e >= 90 ? "High" : e >= 70 ? "Busy" : "Good", Pn = (e) => Math.max(0, Math.min(100, e)), Fn = (e) => {
+}, kn = (e) => e === void 0 ? "healthy" : e >= 55 ? "degraded" : e >= 48 ? "warning" : "healthy", An = (e) => e >= 3 ? "High" : e >= 1 ? "Busy" : "Good", jn = (e) => e >= 90 ? "High" : e >= 70 ? "Busy" : "Good", Mn = (e) => Math.max(0, Math.min(100, e)), Nn = (e) => {
 	let t = e >= 100 ? 0 : e >= 10 ? 1 : 2;
 	return `${e.toFixed(t)}%`;
-}, In = (e, t) => N(e, `hasEntityPrefix:${t}`, () => E(e).some((e) => e.startsWith(`sensor.${t}_`) || e.startsWith(`binary_sensor.${t}_`))), Ln = (e, t) => N(e, `hasBridgeHostEntityPrefix:${t}`, () => E(e).some((e) => e.startsWith(`sensor.ugos_bridge_host_${t}_`) || e.startsWith(`binary_sensor.ugos_bridge_host_${t}_`))), Rn = (e) => N(e, "hostSlugCandidates", () => {
+}, Pn = (e, t) => N(e, `hasEntityPrefix:${t}`, () => E(e).some((e) => e.startsWith(`sensor.${t}_`) || e.startsWith(`binary_sensor.${t}_`))), Fn = (e, t) => N(e, `hasBridgeHostEntityPrefix:${t}`, () => E(e).some((e) => e.startsWith(`sensor.ugos_bridge_host_${t}_`) || e.startsWith(`binary_sensor.ugos_bridge_host_${t}_`))), In = (e) => N(e, "hostSlugCandidates", () => {
 	let t = /* @__PURE__ */ new Map(), n = (e, n) => {
 		e === void 0 || e.startsWith("ugos_bridge_") || t.set(e, (t.get(e) ?? 0) + n);
 	};
-	for (let t of E(e)) n(Xe.exec(t)?.[1], 1e3), n($e.exec(t)?.[1], 500), n(Qe.exec(t)?.[1], 100), n(rt.exec(t)?.[1], 1);
-	let r = Array.from(t.keys()), i = (e) => r.some((t) => t !== e && e.startsWith(`${t}_`) && et.test(e.slice(t.length + 1)));
+	for (let t of E(e)) n(Je.exec(t)?.[1], 1e3), n(Ze.exec(t)?.[1], 500), n(Xe.exec(t)?.[1], 100), n(tt.exec(t)?.[1], 1);
+	let r = Array.from(t.keys()), i = (e) => r.some((t) => t !== e && e.startsWith(`${t}_`) && Qe.test(e.slice(t.length + 1)));
 	return Array.from(t.entries()).filter(([e]) => !i(e)).sort(([e, t], [n, r]) => r - t || e.localeCompare(n)).map(([e]) => e);
-}), zn = (e, t) => N(e, `hostScoped:${t}`, () => B(e[F(e, t, "cpu") ?? ""], "identity_scope") === "host" || E(e).some((e) => Bn(e, t) !== void 0)), Bn = (e, t) => {
+}), Ln = (e, t) => N(e, `hostScoped:${t}`, () => B(e[F(e, t, "cpu") ?? ""], "identity_scope") === "host" || E(e).some((e) => Rn(e, t) !== void 0)), Rn = (e, t) => {
 	for (let n of ["sensor", "binary_sensor"]) {
 		let r = `${n}.ugos_bridge_host_${t}_`;
 		if (e.startsWith(r)) {
 			let t = e.slice(r.length);
-			return tt.test(t) ? `${n}.ugos_bridge_${t}` : void 0;
+			return $e.test(t) ? `${n}.ugos_bridge_${t}` : void 0;
 		}
 	}
-}, Vn = (e) => {
+}, zn = (e) => {
 	let t = B(e, "host");
 	return t ? J(t) : void 0;
-}, Hn = (e, t) => N(e, `workloadStates:${t}`, () => {
+}, Bn = (e, t) => N(e, `workloadStates:${t}`, () => {
 	let n = {};
-	if (zn(e, t)) {
+	if (Ln(e, t)) {
 		for (let [r, i] of D(e)) {
-			let e = Bn(r, t);
-			e === void 0 ? Vn(i) === t && (n[r] = i) : n[e] = i;
+			let e = Rn(r, t);
+			e === void 0 ? zn(i) === t && (n[r] = i) : n[e] = i;
 		}
 		return n;
 	}
-	let r = Rn(e).filter((t) => zn(e, t));
+	let r = In(e).filter((t) => Ln(e, t));
 	if (r.length === 0) return e;
-	let i = r.flatMap((e) => ["sensor", "binary_sensor"].flatMap((t) => [`${t}.ugos_bridge_host_${e}_`, ...nt.some((t) => t.startsWith(`${e}_`)) ? [] : [`${t}.${e}_`]]));
+	let i = r.flatMap((e) => ["sensor", "binary_sensor"].flatMap((t) => [`${t}.ugos_bridge_host_${e}_`, ...et.some((t) => t.startsWith(`${e}_`)) ? [] : [`${t}.${e}_`]]));
 	for (let [r, a] of D(e)) {
-		let e = Vn(a);
+		let e = zn(a);
 		e !== void 0 && e !== t || i.some((e) => r.startsWith(e)) || (n[r] = a);
 	}
 	return n;
-}), Un = (e) => [
+}), Vn = (e) => [
 	`sensor.ugos_bridge_host_${e}_`,
 	`binary_sensor.ugos_bridge_host_${e}_`,
 	`sensor.${e}_`,
@@ -1918,11 +1916,11 @@ var T = {
 	"sensor.ugos_bridge_vm_",
 	"binary_sensor.ugos_bridge_vm_",
 	"sensor.ugos_bridge_process_"
-], Wn = (e, t, n, r) => E(e).filter((i) => {
+], Hn = (e, t, n, r) => E(e).filter((i) => {
 	if (n !== void 0 && i === n || t.some((e) => i.startsWith(e))) return !0;
 	let a = e[i];
-	return Lt(i, a) && a !== void 0 && Rt(i, a, r) || B(a, "container") !== void 0 || B(a, "project") !== void 0 || V(a, "process_count") !== void 0 || V(a, "cpu_time_seconds") !== void 0;
-}).sort(), Gn = (e, t) => e.startsWith(`sensor.${t}_`) && ![
+	return Ft(i, a) && a !== void 0 && It(i, a, r) || B(a, "container") !== void 0 || B(a, "project") !== void 0 || V(a, "process_count") !== void 0 || V(a, "cpu_time_seconds") !== void 0;
+}).sort(), Un = (e, t) => e.startsWith(`sensor.${t}_`) && ![
 	"_array_",
 	"_bond_",
 	"_cooling_",
@@ -1935,33 +1933,33 @@ var T = {
 	"_ups_"
 ].some((t) => e.includes(t)), L = (e, t) => {
 	let n, r = -1;
-	entryLoop: for (let [i, a] of e) {
-		let e = i.toLowerCase(), o = br(a), s = nr(a), c = qn(a);
+	e: for (let [i, a] of e) {
+		let e = i.toLowerCase(), o = vr(a), s = er(a), c = Gn(a);
 		if (t.unit && s !== t.unit) continue;
 		let l = c ? 100 : -100;
 		for (let n of t.entityIncludes) {
-			if (!e.includes(n)) continue entryLoop;
+			if (!e.includes(n)) continue e;
 			l += 2;
 		}
 		for (let e of t.friendlyIncludes) {
-			if (!o.includes(e)) continue entryLoop;
+			if (!o.includes(e)) continue e;
 			l += 1;
 		}
 		(l > r || l === r && n !== void 0 && i.localeCompare(n) < 0 || n === void 0) && (n = i, r = l);
 	}
 	return n;
-}, R = (e, t) => N(e, `entitySlugs:${t.source}`, () => Array.from(new Set(E(e).map((e) => t.exec(e)?.[1]).filter((e) => !!e))).sort()), Kn = (e, t, n, r, i) => N(e, `componentSlugs:${t}:${n}:${r}`, () => {
+}, R = (e, t) => N(e, `entitySlugs:${t.source}`, () => Array.from(new Set(E(e).map((e) => t.exec(e)?.[1]).filter((e) => !!e))).sort()), Wn = (e, t, n, r, i) => N(e, `componentSlugs:${t}:${n}:${r}`, () => {
 	let a = [
 		RegExp(`^(?:sensor|binary_sensor)\\.${Y(n)}_${r}_([^_]+)_`),
 		RegExp(`^(?:sensor|binary_sensor)\\.${Y(t)}_${r}_([^_]+)_`),
 		RegExp(`^(?:sensor|binary_sensor)\\.ugos_bridge_${r}_([^_]+)_`)
 	];
 	return Array.from(new Set(E(e).flatMap((e) => a.map((t) => t.exec(e)?.[1]).filter((e) => !!e)).map((e) => J(e)).filter((e) => !!e && i(e)))).sort();
-}), qn = (e) => e !== void 0 && e.state !== "unknown" && e.state !== "unavailable", z = (e, t) => t ? $n(e[t]) : void 0, Jn = (e, t) => {
+}), Gn = (e) => e !== void 0 && e.state !== "unknown" && e.state !== "unavailable", z = (e, t) => t ? Zn(e[t]) : void 0, Kn = (e, t) => {
 	if (!t) return;
 	let n = e[t];
 	if (!n) return;
-	let r = ft(n);
+	let r = ut(n);
 	if (!r) return;
 	if (r.textState !== void 0) return r.textState ?? void 0;
 	let i = n.state;
@@ -1973,7 +1971,7 @@ var T = {
 	let n = e?.attributes[t];
 	if (typeof n == "number" && Number.isFinite(n)) return n;
 	if (typeof n == "string") return G(n);
-}, Yn = (e, t) => {
+}, qn = (e, t) => {
 	let n = e?.attributes[t];
 	if (typeof n == "boolean") return n;
 	if (typeof n == "number") return n !== 0;
@@ -1982,12 +1980,12 @@ var T = {
 		if (e === "1" || e === "true" || e === "on" || e === "running") return !0;
 		if (e === "0" || e === "false" || e === "off" || e === "stopped") return !1;
 	}
-}, Xn = (e, t) => {
+}, Jn = (e, t) => {
 	let n = e?.attributes[t];
 	return Array.isArray(n) ? n.filter((e) => typeof e == "string" && e.trim() !== "") : [];
-}, Zn = (e, t) => {
+}, Yn = (e, t) => {
 	for (let n of e) {
-		let e = Xn(n, t);
+		let e = Jn(n, t);
 		if (e.length > 0) return e;
 	}
 	return [];
@@ -1999,7 +1997,7 @@ var T = {
 		let t = e[n];
 		if (typeof t == "string" && t.trim() !== "") return t;
 	}
-}, Qn = (e, t) => {
+}, Xn = (e, t) => {
 	for (let n of t) {
 		let t = e[n];
 		if (typeof t == "boolean") return t;
@@ -2023,22 +2021,22 @@ var T = {
 	if (!e || e === "unknown" || e === "unavailable") return;
 	let t = Number(e);
 	return Number.isFinite(t) ? t : void 0;
-}, $n = (e) => {
-	let t = ft(e);
+}, Zn = (e) => {
+	let t = ut(e);
 	if (t && e) return t.parsedNumber === void 0 && (t.parsedNumber = G(e.state) ?? null), t.parsedNumber ?? void 0;
-}, er = (e) => e?.state === "on";
-function tr(e) {
+}, Qn = (e) => e?.state === "on";
+function $n(e) {
 	if (!e) return;
 	let t = e.trim();
 	return t === "°C" || t === "ºC" || t === "Â°C" || t === "В°C" ? "°C" : t || void 0;
 }
-var nr = (e) => ft(e)?.unit, K = (e, t) => {
-	let n = br(e);
+var er = (e) => ut(e)?.unit, K = (e, t) => {
+	let n = vr(e);
 	return t.every((e) => n.includes(e));
-}, rr = (e, t, n) => {
+}, tr = (e, t, n) => {
 	let r = q(e);
 	if (!r) return;
-	let i = ar(r, t);
+	let i = rr(r, t);
 	if (!i) return;
 	let a = i.toLowerCase();
 	for (let e of n) {
@@ -2047,43 +2045,43 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		let n = i.slice(0, i.length - e.length).trim();
 		return n ? J(n) : void 0;
 	}
-}, ir = (e, t) => {
+}, nr = (e, t) => {
 	let n = q(e);
 	if (!n) return;
 	let r = n.toLowerCase(), i = t.replace(/_/g, " ");
 	if (!r.includes(i) || !r.includes("/")) return;
 	let a = n.match(/(\/[^\s]*)/)?.[1];
 	return a ? J(a) : void 0;
-}, ar = (e, t) => {
+}, rr = (e, t) => {
 	let n = t.replace(/_/g, " ");
 	if (e.toLowerCase().startsWith(`${n.toLowerCase()} `)) return e.slice(n.length + 1).trim();
-}, or = (e) => /^(sd[a-z]+|hd[a-z]+|vd[a-z]+|xvd[a-z]+|nvme\d+n\d+|mmcblk\d+|loop\d+|serial_[a-z0-9_]+|path_[a-f0-9]+|name_[a-z0-9_]+)$/i.test(e), sr = (e) => /^md\d+$/i.test(e), cr = (e) => /^bond\d+$/i.test(e), lr = (e) => /^(eth\d+|en[a-z0-9]+|eno\d+|ens\d+|enp[a-z0-9]+|wlan\d+|wl[a-z0-9]+|lo)$/i.test(e), ur = (e) => {
+}, ir = (e) => /^(sd[a-z]+|hd[a-z]+|vd[a-z]+|xvd[a-z]+|nvme\d+n\d+|mmcblk\d+|loop\d+|serial_[a-z0-9_]+|path_[a-f0-9]+|name_[a-z0-9_]+)$/i.test(e), ar = (e) => /^md\d+$/i.test(e), or = (e) => /^bond\d+$/i.test(e), sr = (e) => /^(eth\d+|en[a-z0-9]+|eno\d+|ens\d+|enp[a-z0-9]+|wlan\d+|wl[a-z0-9]+|lo)$/i.test(e), cr = (e) => {
 	if (e) return e.replace(/\s+/g, " ").trim() || void 0;
-}, dr = (e) => {
+}, lr = (e) => {
 	let t = e?.trim().toLowerCase();
 	if (t) return t === "hdd" || t === "sata" ? "hdd" : t === "nvme" || t === "ssd" ? "nvme" : t;
-}, fr = (e) => {
+}, ur = (e) => {
 	let t = e?.trim().toLowerCase();
 	if (t) return t === "linear" ? "JBOD" : t.toUpperCase();
-}, pr = (e) => {
+}, dr = (e) => {
 	let t = e.match(/^\/volume(\d+)$/i);
 	return t ? `Volume ${t[1]}` : e;
-}, mr = (e, t) => {
+}, fr = (e, t) => {
 	let n = t.reduce((e, t) => (t.mediaType && (e[t.mediaType] = (e[t.mediaType] ?? 0) + t.capacityBytes), e), {}), r = Object.entries(n).map(([t, n]) => ({
 		mediaType: t,
 		distance: Math.abs(n - e.sizeBytes) / Math.max(e.sizeBytes, n, 1)
 	})).sort((e, t) => e.distance - t.distance)[0];
 	if (r) return r.mediaType === "hdd" ? "SATA" : r.mediaType.toUpperCase();
-}, hr = (e, t) => {
+}, pr = (e, t) => {
 	if (e !== void 0 || t !== void 0) return `Drives ${e ?? t ?? 0}/${t ?? e ?? 0}`;
-}, gr = (e) => {
+}, mr = (e) => {
 	let t = q(e);
 	if (!t) return;
 	let n = t.replace(/^(?:(?:compose|docker)\s+)?project\s+/i, "").replace(/\s+(CPU|Memory|Total Containers|Running Containers)$/i, "").trim();
 	if (!n) return;
 	let r = n.split(/\s+/).filter((e, t, n) => t === 0 || e.toLowerCase() !== n[t - 1]?.toLowerCase()).join(" ");
 	return r ? J(r) : void 0;
-}, _r = (e) => {
+}, hr = (e) => {
 	let t = e.trim();
 	if (!t) return t;
 	let n = t.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim(), r = n.split(" ");
@@ -2092,64 +2090,64 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		if (r.slice(0, e).join(" ").toLowerCase() === r.slice(e).join(" ").toLowerCase()) return r.slice(0, e).join(" ");
 	}
 	return n;
-}, vr = (e, t, n, r) => {
+}, gr = (e, t, n, r) => {
 	let i = Object.entries(e).filter(([e, n]) => {
-		if (!e.startsWith("sensor.") || nr(n) !== "%") return !1;
+		if (!e.startsWith("sensor.") || er(n) !== "%") return !1;
 		let i = `${e} ${q(n)}`.toLowerCase(), a = i.includes(t) || i.includes(t.replace(/_/g, " ")), o = i.includes(r), s = i.includes("busy"), c = i.includes("render/3d") || i.includes("render_3d") || i.includes("blitter") || i.includes("videoenhance") || i.includes("video_enhance") || i.includes("video/") || i.includes("video_");
 		return a && o && s && c;
 	}).map(([, e]) => G(e.state)).filter((e) => e !== void 0);
-	return i.length > 0 ? Math.max(...i) : z(e, bn(e, t, n, r, "busy")) ?? 0;
-}, yr = (e, t, n) => {
+	return i.length > 0 ? Math.max(...i) : z(e, vn(e, t, n, r, "busy")) ?? 0;
+}, _r = (e, t, n) => {
 	let r = q(e);
 	if (!r) return null;
 	let i = r.trim();
 	return t && i.endsWith(` ${t}`) && (i = i.slice(0, -` ${t}`.length)), n && i.startsWith(`${n} `) && (i = i.slice(n.length + 1)), i.startsWith("Compose project ") && (i = i.slice(16)), i.trim() || null;
-}, q = (e) => ft(e)?.friendlyName ?? "", br = (e) => ft(e)?.friendlyNameLower ?? "", xr = (e) => {
+}, q = (e) => ut(e)?.friendlyName ?? "", vr = (e) => ut(e)?.friendlyNameLower ?? "", yr = (e) => {
 	let t = e.match(/^cpu\s*(\d+)$/i);
 	return t ? `Core ${t[1]}` : e.replace(/\s+/g, " ").trim();
-}, Sr = (e, t) => (G(e.key.replace(/[^\d]/g, "")) ?? 2 ** 53 - 1) - (G(t.key.replace(/[^\d]/g, "")) ?? 2 ** 53 - 1) || e.name.localeCompare(t.name), Cr = (e) => {
+}, br = (e, t) => (G(e.key.replace(/[^\d]/g, "")) ?? 2 ** 53 - 1) - (G(t.key.replace(/[^\d]/g, "")) ?? 2 ** 53 - 1) || e.name.localeCompare(t.name), xr = (e) => {
 	let t = e.replace(/\/\d+$/g, "").replace(/\/3d/gi, "").replace(/\s+/g, "");
 	return /^render/i.test(t) ? "Render" : /^blitter/i.test(t) ? "Blitter" : /^videoenhance/i.test(t) ? "VideoEnhance" : /^video/i.test(t) ? "Video" : e.replace(/\/\d+$/g, "").trim();
-}, wr = (e) => e.split("_").filter(Boolean).map((e) => e === "imc" ? "IMC" : e === "rc6" ? "RC6" : e === "mhz" ? "MHz" : e === "mib" ? "MiB" : Ir(e)).join(" "), Tr = (e) => {
+}, Sr = (e) => e.split("_").filter(Boolean).map((e) => e === "imc" ? "IMC" : e === "rc6" ? "RC6" : e === "mhz" ? "MHz" : e === "mib" ? "MiB" : Pr(e)).join(" "), Cr = (e) => {
 	if (!e) return;
 	let t = J(e);
 	return t === "unknown" ? void 0 : t;
-}, Er = (e) => {
+}, wr = (e) => {
 	let t = q(e), n = /(?:^|\s)(?:Docker container|Virtual machine)\s+(.+?)\s+(CPU|Memory(?: Used)?|Running)$/i.exec(t);
 	if (!n) return;
 	let r = n[1], i = n[2];
 	if (!r || !i) return;
-	let a = Dr(r), o = i.toLowerCase(), s = o === "cpu" ? "cpu_usage_percent" : o.startsWith("memory") ? "memory_usage_bytes" : "running";
+	let a = Tr(r), o = i.toLowerCase(), s = o === "cpu" ? "cpu_usage_percent" : o.startsWith("memory") ? "memory_usage_bytes" : "running";
 	return {
 		key: J(a),
 		name: a,
 		metric: s
 	};
-}, Dr = (e) => {
+}, Tr = (e) => {
 	let t = e.trim().split(/\s+/).filter(Boolean);
 	if (t.length > 1 && t.length % 2 == 0) {
 		let e = t.length / 2, n = t.slice(0, e), r = t.slice(e);
 		if (n.every((e, t) => e.toLowerCase() === r[t]?.toLowerCase())) return n.join(" ");
 	}
 	return t.filter((e, n) => n === 0 || e.toLowerCase() !== t[n - 1]?.toLowerCase()).join(" ");
-}, Or = (e) => {
+}, Er = (e) => {
 	let t = String(e?.state ?? "").trim().toLowerCase();
 	return t ? t === "1" || t === "on" ? "running" : t === "0" || t === "off" ? "stopped" : t : "unknown";
-}, kr = (e, t) => {
-	let n = Yn(e, "running");
+}, Dr = (e, t) => {
+	let n = qn(e, "running");
 	if (n !== void 0) return n;
 	let r = String(e?.state ?? t ?? "").trim().toLowerCase();
 	if (r === "1" || r === "on" || r === "running") return !0;
 	if (r === "0" || r === "off" || r === "stopped" || r === "exited") return !1;
-}, Ar = (e, t, n) => Tr(B(t, "project_slug") ?? B(t, "project")) || ([
+}, Or = (e, t, n) => Cr(B(t, "project_slug") ?? B(t, "project")) || ([
 	e,
 	B(t, "container") ?? "",
 	B(t, "image") ?? ""
-].some((e) => Mr(e, n)) ? n : void 0), jr = (e, t) => [
+].some((e) => Ar(e, n)) ? n : void 0), kr = (e, t) => [
 	e.key,
 	e.name ?? "",
 	e.image ?? ""
-].some((e) => Mr(e, t)), Mr = (e, t) => {
+].some((e) => Ar(e, t)), Ar = (e, t) => {
 	let n = e.trim().toLowerCase();
 	if (!n) return !1;
 	let r = t.trim().toLowerCase(), i = r.replace(/[^a-z0-9]+/g, ""), a = n.replace(/[^a-z0-9]+/g, "");
@@ -2162,7 +2160,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		let t = e.replace(/[^a-z0-9]+/g, "");
 		return t ? n.startsWith(`${e}_`) || n.startsWith(`${e}-`) || n.endsWith(`_${e}`) || n.endsWith(`-${e}`) || n.includes(`_${e}_`) || n.includes(`-${e}-`) || a.includes(t) : !1;
 	});
-}, Nr = (e) => {
+}, jr = (e) => {
 	let t = e.trim().toLowerCase();
 	if (!t) return [];
 	let n = /* @__PURE__ */ new Set(), r = (e) => {
@@ -2187,17 +2185,17 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		}
 	}
 	return Array.from(n);
-}, Pr = (e) => e === "root" ? "/" : `/${e.replace(/_/g, "/")}`, Fr = (e) => e.split("_").filter(Boolean).map(Ir).join(" "), Ir = (e) => e.charAt(0).toUpperCase() + e.slice(1), J = (e) => {
+}, Mr = (e) => e === "root" ? "/" : `/${e.replace(/_/g, "/")}`, Nr = (e) => e.split("_").filter(Boolean).map(Pr).join(" "), Pr = (e) => e.charAt(0).toUpperCase() + e.slice(1), J = (e) => {
 	let t = e.trim().toLowerCase();
 	return t ? t === "/" ? "root" : t.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "unknown" : "unknown";
-}, Y = (e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), Lr = (e) => {
+}, Y = (e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), Fr = (e) => {
 	let t = new Date(e);
 	return Number.isNaN(t.getTime()) ? "" : new Intl.DateTimeFormat("en-US", {
 		hour: "2-digit",
 		minute: "2-digit",
 		hour12: !1
 	}).format(t);
-}, Rr = (e) => {
+}, Ir = (e) => {
 	let t = new Date(e);
 	return Number.isNaN(t.getTime()) ? "Unavailable" : new Intl.DateTimeFormat("en-US", {
 		year: "numeric",
@@ -2208,7 +2206,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		second: "2-digit",
 		hour12: !1
 	}).format(t);
-}, zr = (e) => `${Math.floor(e / 86400)}d ${Math.floor(e % 86400 / 3600)}h ${Math.floor(e % 3600 / 60)}m`, Br = (e) => {
+}, Lr = (e) => `${Math.floor(e / 86400)}d ${Math.floor(e % 86400 / 3600)}h ${Math.floor(e % 3600 / 60)}m`, Rr = (e) => {
 	let t = [
 		"B",
 		"KB",
@@ -2223,7 +2221,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		minimumFractionDigits: i,
 		maximumFractionDigits: i
 	})} ${t[n]}`;
-}, Vr = (e) => e.trim().toLowerCase(), X = (e) => e * 1024 ** 3, Z = (e) => e * 1024 ** 4, Q = (e) => e * 1e6, $ = (e) => e * 1e9, Hr = (e, t) => t.map((t) => Math.max(0, Number((e + t).toFixed(3)))), Ur = [
+}, zr = (e) => e.trim().toLowerCase(), X = (e) => e * 1024 ** 3, Z = (e) => e * 1024 ** 4, Q = (e) => e * 1e6, $ = (e) => e * 1e9, Br = (e, t) => t.map((t) => Math.max(0, Number((e + t).toFixed(3)))), Vr = [
 	{
 		key: "gitea",
 		title: "Gitea",
@@ -2667,12 +2665,12 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			}
 		]
 	}
-], Wr = (e) => ({
+], Hr = (e) => ({
 	totalContainers: e.reduce((e, t) => e + t.totalContainers, 0),
 	runningContainers: e.reduce((e, t) => e + t.runningContainers, 0),
 	totalProjects: e.length,
 	onlineProjects: e.filter((e) => e.status === "up").length
-}), Gr = [{
+}), Ur = [{
 	name: "Pool 1",
 	layout: "RAID 6 | 6 Drives",
 	status: "healthy",
@@ -2697,7 +2695,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 	accent: T.purple,
 	key: "pool_2",
 	driveSlugs: ["nvme0n1", "nvme1n1"]
-}], Kr = Gr.reduce((e, t) => e + t.totalBytes, 0), qr = Gr.reduce((e, t) => e + t.usedBytes, 0), Jr = [
+}], Wr = Ur.reduce((e, t) => e + t.totalBytes, 0), Gr = Ur.reduce((e, t) => e + t.usedBytes, 0), Kr = [
 	{
 		kind: "cpu",
 		title: "CPU",
@@ -2709,7 +2707,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			label: "CPU Fan",
 			rpm: 3139
 		}],
-		series: Hr(18, [
+		series: Br(18, [
 			-2.2,
 			-1.8,
 			.3,
@@ -2729,7 +2727,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		valuePercent: 46,
 		usedBytes: X(14.6),
 		totalBytes: X(32),
-		series: Hr(46, [
+		series: Br(46, [
 			-2.1,
 			-.5,
 			1.1,
@@ -2748,7 +2746,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		accent: T.green,
 		valuePercent: 32,
 		temperatureCelsius: 48,
-		series: Hr(32, [
+		series: Br(32, [
 			-1.5,
 			-1.1,
 			.2,
@@ -2779,7 +2777,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			label: "System Fan 2",
 			rpm: 2295
 		}],
-		series: Hr(.78, [
+		series: Br(.78, [
 			-.12,
 			-.08,
 			.04,
@@ -2796,8 +2794,8 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		kind: "total-storage",
 		title: "Total Storage",
 		accent: T.cyan,
-		totalBytes: Kr,
-		usedBytes: qr
+		totalBytes: Wr,
+		usedBytes: Gr
 	},
 	{
 		kind: "network",
@@ -2806,7 +2804,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		downloadBps: $(1.2),
 		uploadBps: Q(123)
 	}
-], Yr = [
+], qr = [
 	{
 		key: "cpu",
 		title: "CPU",
@@ -2835,7 +2833,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 				value: "18 W"
 			}
 		],
-		series: Hr(18, [
+		series: Br(18, [
 			-2.5,
 			-1.8,
 			.1,
@@ -2883,7 +2881,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 				value: "4800 MT/s"
 			}
 		],
-		series: Hr(46, [
+		series: Br(46, [
 			-2.1,
 			-1.1,
 			.9,
@@ -2931,7 +2929,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 				value: "15 W"
 			}
 		],
-		series: Hr(32, [
+		series: Br(32, [
 			-3.8,
 			-2,
 			-1,
@@ -2955,7 +2953,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			-2
 		])
 	}
-], Xr = [
+], Jr = [
 	{
 		name: "M.2 1",
 		model: "Lexar NM790 1TB SSD",
@@ -3020,7 +3018,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		status: "healthy",
 		diskSlug: "sdf"
 	}
-], Zr = [
+], Yr = [
 	{
 		key: "cpu0",
 		name: "CPU 0",
@@ -3129,7 +3127,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		maxMHz: 4400,
 		governor: "powersave"
 	}
-], Qr = [
+], Xr = [
 	{
 		key: "total",
 		label: "Total",
@@ -3164,7 +3162,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		label: "Swap Total",
 		valueBytes: 37.3 * 1024 ** 3
 	}
-], $r = [
+], Zr = [
 	{
 		key: "blitter",
 		label: "Blitter",
@@ -3193,7 +3191,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		semaPercent: .1,
 		waitPercent: .4
 	}
-], ei = [
+], Qr = [
 	{
 		key: "frequency_actual_mhz",
 		label: "Actual Frequency",
@@ -3248,7 +3246,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		value: 100,
 		unit: "%"
 	}
-], ti = [
+], $r = [
 	{
 		key: "taskmgr_serv",
 		name: "Taskmgr Serv",
@@ -3329,7 +3327,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		memoryBytes: 354 * 1024 ** 2,
 		cpuTimeSeconds: 1550.7
 	}
-], ni = [
+], ei = [
 	{
 		timestampLabel: "14:25",
 		totalsByInterface: {
@@ -3450,7 +3448,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			eth1: Q(938)
 		}
 	}
-], ri = {
+], ti = {
 	deviceInfo: {
 		model: "DXP6800 Pro",
 		ugosVersion: "1.2.0",
@@ -3459,12 +3457,12 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		uptimeSeconds: 1104120,
 		lastUpdated: "2026-04-23 20:30"
 	},
-	hardwareSummary: Jr,
-	hardwareDetails: Yr,
-	drives: Xr,
-	storagePools: Gr,
-	dockerProjects: Ur,
-	dockerTotals: Wr(Ur),
+	hardwareSummary: Kr,
+	hardwareDetails: qr,
+	drives: Jr,
+	storagePools: Ur,
+	dockerProjects: Vr,
+	dockerTotals: Hr(Vr),
 	networkInterfaces: [
 		{
 			name: "bond0",
@@ -3491,36 +3489,36 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			uploadBps: Q(400)
 		}
 	],
-	networkTrafficHistory: ni,
+	networkTrafficHistory: ei,
 	networkTrafficLines: [
 		{
 			key: "bond0",
 			label: "bond0",
 			color: T.cyan,
 			currentBps: $(1.46),
-			series: ni.map((e) => e.totalsByInterface.bond0 ?? 0)
+			series: ei.map((e) => e.totalsByInterface.bond0 ?? 0)
 		},
 		{
 			key: "eth0",
 			label: "eth0",
 			color: T.good,
 			currentBps: Q(521),
-			series: ni.map((e) => e.totalsByInterface.eth0 ?? 0)
+			series: ei.map((e) => e.totalsByInterface.eth0 ?? 0)
 		},
 		{
 			key: "eth1",
 			label: "eth1",
 			color: T.purple,
 			currentBps: Q(938),
-			series: ni.map((e) => e.totalsByInterface.eth1 ?? 0)
+			series: ei.map((e) => e.totalsByInterface.eth1 ?? 0)
 		}
 	],
-	cpuCores: Zr,
-	ramBreakdown: Qr,
-	gpuEngines: $r,
-	gpuStats: ei,
-	topProcesses: ti
-}, ii = () => ({
+	cpuCores: Yr,
+	ramBreakdown: Xr,
+	gpuEngines: Zr,
+	gpuStats: Qr,
+	topProcesses: $r
+}, ni = () => ({
 	deviceInfo: {
 		model: "UGREEN NAS",
 		ugosVersion: "Unavailable",
@@ -3697,7 +3695,7 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 	gpuEngines: [],
 	gpuStats: [],
 	topProcesses: []
-}), ai = o`
+}), ri = o`
   :host {
     --ugreen-bg: #030b17;
     --ugreen-panel: #071424;
@@ -3965,31 +3963,31 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
       font-size: 10px;
     }
   }
-`, oi = [
+`, ii = [
 	"B",
 	"KB",
 	"MB",
 	"GB",
 	"TB",
 	"PB"
-], si = [
+], ai = [
 	"bps",
 	"Kbps",
 	"Mbps",
 	"Gbps",
 	"Tbps"
-], ci = (e, t) => new Intl.NumberFormat("en-US", {
+], oi = (e, t) => new Intl.NumberFormat("en-US", {
 	minimumFractionDigits: t,
 	maximumFractionDigits: t
-}).format(e), li = (e, t = 0) => `${ci(e, t)}%`, ui = (e, t = 1) => {
+}).format(e), si = (e, t = 0) => `${oi(e, t)}%`, ci = (e, t = 1) => {
 	if (!Number.isFinite(e) || e <= 0) return "0 B";
-	let n = Math.min(Math.floor(Math.log(e) / Math.log(1024)), oi.length - 1);
-	return `${ci(e / 1024 ** n, n === 0 ? 0 : t)} ${oi[n]}`;
-}, di = (e) => ui(e, +(e >= 1024 ** 4)), fi = (e, t = 1) => {
+	let n = Math.min(Math.floor(Math.log(e) / Math.log(1024)), ii.length - 1);
+	return `${oi(e / 1024 ** n, n === 0 ? 0 : t)} ${ii[n]}`;
+}, li = (e) => ci(e, +(e >= 1024 ** 4)), ui = (e, t = 1) => {
 	if (!Number.isFinite(e) || e <= 0) return "0 bps";
-	let n = Math.min(Math.floor(Math.log(e) / Math.log(1e3)), si.length - 1);
-	return `${ci(e / 1e3 ** n, n === 0 ? 0 : t)} ${si[n]}`;
-}, pi = (e) => `${ci(e, 0)}°C`, mi = (e, t) => `${di(e)} / ${di(t)}`, hi = (e, t) => t > 0 ? e / t * 100 : 0, gi = (e) => e.kind === "cpu" || e.kind === "gpu", _i = (e) => e.kind === "ram", vi = (e) => e.kind === "system-load", yi = (e) => Math.max(0, Math.min(1, e)), bi = (e) => {
+	let n = Math.min(Math.floor(Math.log(e) / Math.log(1e3)), ai.length - 1);
+	return `${oi(e / 1e3 ** n, n === 0 ? 0 : t)} ${ai[n]}`;
+}, di = (e) => `${oi(e, 0)}°C`, fi = (e, t) => `${li(e)} / ${li(t)}`, pi = (e, t) => t > 0 ? e / t * 100 : 0, mi = (e) => e.kind === "cpu" || e.kind === "gpu", hi = (e) => e.kind === "ram", gi = (e) => e.kind === "system-load", _i = (e) => Math.max(0, Math.min(1, e)), vi = (e) => {
 	let t = e.drives.reduce((e, t) => (t.mediaType === "nvme" ? e.nvme += t.capacityBytes : t.mediaType === "hdd" && (e.sata += t.capacityBytes), e), {
 		nvme: 0,
 		sata: 0
@@ -4004,32 +4002,32 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		}
 	}, r = [...e.storagePools];
 	for (let t of e.storagePools) {
-		let e = xi(t.name, t.layout);
+		let e = yi(t.name, t.layout);
 		e && (n[e].totalBytes += t.totalBytes, n[e].usedBytes += t.usedBytes, r.splice(r.indexOf(t), 1));
 	}
 	for (let e of r) {
-		let r = Si(e.totalBytes, t, n);
+		let r = bi(e.totalBytes, t, n);
 		n[r].totalBytes += e.totalBytes, n[r].usedBytes += e.usedBytes;
 	}
 	return n;
-}, xi = (e, t) => {
+}, yi = (e, t) => {
 	let n = `${e} ${t}`.toLowerCase();
 	return n.includes("nvme") || n.includes("m.2") || n.includes("ssd") ? "nvme" : n.includes("sata") || n.includes("hdd") ? "sata" : null;
-}, Si = (e, t, n) => ["nvme", "sata"].filter((e) => t[e] > 0).map((r) => ({
+}, bi = (e, t, n) => ["nvme", "sata"].filter((e) => t[e] > 0).map((r) => ({
 	media: r,
 	distance: Math.abs(t[r] - n[r].totalBytes - e)
-})).sort((e, t) => e.distance - t.distance)[0]?.media ?? "sata", Ci = (e, t, n, r, i) => {
-	let a = r > 0 ? yi(hi(i, r) / 100) : 0;
+})).sort((e, t) => e.distance - t.distance)[0]?.media ?? "sata", xi = (e, t, n, r, i) => {
+	let a = r > 0 ? _i(pi(i, r) / 100) : 0;
 	return {
 		id: e,
 		label: t,
 		icon: "database",
 		accent: n,
-		value: di(r),
-		secondary: r > 0 ? mi(i, r) : "Unavailable",
+		value: li(r),
+		secondary: r > 0 ? fi(i, r) : "Unavailable",
 		progress: a
 	};
-}, wi = (e) => {
+}, Si = (e) => {
 	let t = e.networkInterfaces.map((e) => e.name), n = e.networkInterfaces.reduce((e, t) => e + t.downloadBps, 0), r = e.networkInterfaces.reduce((e, t) => e + t.uploadBps, 0), i = e.networkInterfaces.filter((e) => e.status === "up").length, a = e.networkInterfaces.length;
 	return {
 		id: "network",
@@ -4038,10 +4036,10 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		accent: T.softBlue,
 		value: a > 0 ? `${i}/${a} Up` : "Unavailable",
 		secondary: t.length > 0 ? t.join(" | ") : "No interfaces",
-		down: fi(n),
-		up: fi(r)
+		down: ui(n),
+		up: ui(r)
 	};
-}, Ti = (e) => {
+}, Ci = (e) => {
 	switch (e) {
 		case "live": return {
 			label: "Online",
@@ -4056,16 +4054,16 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			color: "var(--ugreen-soft-blue)"
 		};
 	}
-}, Ei = (e, t, n) => {
-	let r = e.hardwareSummary.filter(gi).find((e) => e.kind === "cpu"), i = e.hardwareSummary.filter(_i).find((e) => e.kind === "ram"), a = e.hardwareSummary.filter(gi).find((e) => e.kind === "gpu"), o = e.hardwareSummary.filter(vi).find((e) => e.kind === "system-load"), s = Ti(t), c = bi(e), l = [
+}, wi = (e, t, n) => {
+	let r = e.hardwareSummary.filter(mi).find((e) => e.kind === "cpu"), i = e.hardwareSummary.filter(hi).find((e) => e.kind === "ram"), a = e.hardwareSummary.filter(mi).find((e) => e.kind === "gpu"), o = e.hardwareSummary.filter(gi).find((e) => e.kind === "system-load"), s = Ci(t), c = vi(e), l = [
 		{
 			id: "cpu",
 			label: "CPU",
 			icon: "chip",
 			accent: T.blue,
-			value: li(r?.valuePercent ?? 0),
-			secondary: r ? pi(r.temperatureCelsius) : "Unavailable",
-			progress: yi((r?.valuePercent ?? 0) / 100),
+			value: si(r?.valuePercent ?? 0),
+			secondary: r ? di(r.temperatureCelsius) : "Unavailable",
+			progress: _i((r?.valuePercent ?? 0) / 100),
 			fanSpeeds: r?.fanSpeeds
 		},
 		{
@@ -4073,18 +4071,18 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			label: "RAM",
 			icon: "memory",
 			accent: T.purple,
-			value: li(i?.valuePercent ?? 0),
-			secondary: i ? mi(i.usedBytes, i.totalBytes) : "Unavailable",
-			progress: yi((i?.valuePercent ?? 0) / 100)
+			value: si(i?.valuePercent ?? 0),
+			secondary: i ? fi(i.usedBytes, i.totalBytes) : "Unavailable",
+			progress: _i((i?.valuePercent ?? 0) / 100)
 		},
 		{
 			id: "gpu",
 			label: "GPU",
 			icon: "gpu",
 			accent: T.green,
-			value: a ? li(a.valuePercent) : "N/A",
-			secondary: a ? pi(a.temperatureCelsius) : "Unavailable",
-			progress: yi((a?.valuePercent ?? 0) / 100)
+			value: a ? si(a.valuePercent) : "N/A",
+			secondary: a ? di(a.temperatureCelsius) : "Unavailable",
+			progress: _i((a?.valuePercent ?? 0) / 100)
 		},
 		{
 			id: "systemLoad",
@@ -4093,12 +4091,12 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 			accent: T.softBlue,
 			value: o?.valueText ?? "0.00",
 			secondary: o?.statusText ?? "Unavailable",
-			progress: yi((o?.valuePercent ?? 0) / 100),
+			progress: _i((o?.valuePercent ?? 0) / 100),
 			fanSpeeds: o?.fanSpeeds
 		},
-		Ci("nvme", "NVMe Volume", T.cyan, c.nvme.totalBytes, c.nvme.usedBytes),
-		Ci("sata", "SATA Volume", T.green, c.sata.totalBytes, c.sata.usedBytes),
-		wi(e)
+		xi("nvme", "NVMe Volume", T.cyan, c.nvme.totalBytes, c.nvme.usedBytes),
+		xi("sata", "SATA Volume", T.green, c.sata.totalBytes, c.sata.usedBytes),
+		Si(e)
 	];
 	return {
 		title: e.deviceInfo.model,
@@ -4106,21 +4104,21 @@ var nr = (e) => ft(e)?.unit, K = (e, t) => {
 		statusColor: s.color,
 		metricTiles: l
 	};
-}, Di = (e) => Ei(ri, "preview", e);
-// \0@oxc-project+runtime@0.156.0/helpers/esm/decorate.js
-function Oi(e, t, n, r) {
+}, Ti = (e) => wi(ti, "preview", e);
+// \0@oxc-project+runtime@0.160.0/helpers/esm/decorate.js
+function Ei(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/ugreen-nas-mini-card.ts
-var ki = class extends Ve {
+var Di = class extends Be {
 	constructor(...e) {
-		super(...e), this.config = { type: "custom:ugreen-nas-mini-card" }, this.model = Di(), this.history = pt(), this.dataMode = "preview", this.watchEntityIds = [], this.watchPrefixes = [];
+		super(...e), this.config = { type: "custom:ugreen-nas-mini-card" }, this.model = Ti(), this.history = dt(), this.dataMode = "preview", this.watchEntityIds = [], this.watchPrefixes = [];
 	}
 	static {
-		this.styles = ai;
+		this.styles = ri;
 	}
 	set hass(e) {
 		let t = this._hass;
@@ -4227,16 +4225,16 @@ var ki = class extends Ve {
     `;
 	}
 	refreshModel() {
-		let e = mt(this._hass, this.config, this.history);
-		if (e) this.history = e.history, this.watchEntityIds = e.watchEntityIds, this.watchPrefixes = e.watchPrefixes, this.model = Ei(e.model, "live", this.config), this.dataMode = "live";
-		else if (this.history = pt(), this.watchEntityIds = [], this.watchPrefixes = [], this._hass?.states) {
-			let e = ii();
+		let e = ft(this._hass, this.config, this.history);
+		if (e) this.history = e.history, this.watchEntityIds = e.watchEntityIds, this.watchPrefixes = e.watchPrefixes, this.model = wi(e.model, "live", this.config), this.dataMode = "live";
+		else if (this.history = dt(), this.watchEntityIds = [], this.watchPrefixes = [], this._hass?.states) {
+			let e = ni();
 			e.deviceInfo = {
 				...e.deviceInfo,
 				model: this.config.deviceModel ?? e.deviceInfo.model,
 				hostname: this.config.host ?? e.deviceInfo.hostname
-			}, this.model = Ei(e, "missing", this.config), this.dataMode = "missing";
-		} else this.model = Di(this.config), this.dataMode = "preview";
+			}, this.model = wi(e, "missing", this.config), this.dataMode = "missing";
+		} else this.model = Ti(this.config), this.dataMode = "preview";
 	}
 	shouldRefreshForHassUpdate(e, t) {
 		let n = e?.states, r = t?.states;
@@ -4244,7 +4242,7 @@ var ki = class extends Ve {
 	}
 	countWatchedEntities(e) {
 		let t = 0;
-		for (let n of Object.keys(e)) (this.watchPrefixes.some((e) => n.startsWith(e)) || Lt(n, e[n])) && (t += 1);
+		for (let n of Object.keys(e)) (this.watchPrefixes.some((e) => n.startsWith(e)) || Ft(n, e[n])) && (t += 1);
 		return t;
 	}
 	renderArrowDown() {
@@ -4279,4 +4277,4 @@ var ki = class extends Ve {
 		}
 	}
 };
-Oi([qe()], ki.prototype, "config", void 0), Oi([qe()], ki.prototype, "model", void 0), Oi([qe()], ki.prototype, "history", void 0), Oi([qe()], ki.prototype, "dataMode", void 0), Oi([Ke({ attribute: !1 })], ki.prototype, "hass", null), ki = Oi([Ue("ugreen-nas-mini-card")], ki);
+Ei([Ge()], Di.prototype, "config", void 0), Ei([Ge()], Di.prototype, "model", void 0), Ei([Ge()], Di.prototype, "history", void 0), Ei([Ge()], Di.prototype, "dataMode", void 0), Ei([We({ attribute: !1 })], Di.prototype, "hass", null), Di = Ei([Ve("ugreen-nas-mini-card")], Di);
