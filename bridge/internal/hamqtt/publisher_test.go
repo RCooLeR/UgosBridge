@@ -88,6 +88,8 @@ func (c *recordingClient) Unsubscribe(topics ...string) mqtt.Token { return stub
 
 func (c *recordingClient) AddRoute(topic string, callback mqtt.MessageHandler) {}
 
+func (c *recordingClient) DeleteRoute(topic string) {}
+
 func (c *recordingClient) OptionsReader() mqtt.ClientOptionsReader {
 	return mqtt.NewOptionsReader(mqtt.NewClientOptions())
 }
