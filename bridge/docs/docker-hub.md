@@ -1,19 +1,33 @@
-# ugos-bridge
-
 ![ugos-bridge overview](https://raw.githubusercontent.com/RCooLeR/UgosBridge/master/bridge/docs/images/ugos-nas-bridge.png)
 
-Lightweight metrics bridge for UGOS / UGREEN NAS hosts, Docker Compose stacks,
-and QEMU/libvirt virtual machines. It collects Docker, VM, host, storage,
-network, GPU, and hardware health telemetry and exports it to Prometheus and
-MQTT/Home Assistant discovery.
+## Quick overview
 
-Prometheus listens on `:9877` by default. MQTT/Home Assistant export is optional
-and can be enabled with environment variables.
+`ugos-bridge` is a lightweight, read-only metrics bridge for UGOS / UGREEN NAS hosts, Docker Compose stacks, and QEMU/libvirt virtual machines. It collects Docker, VM, host, storage, network, GPU, and hardware health telemetry and exports it to Prometheus and to Home Assistant through MQTT Discovery.
 
-[Bridge documentation](https://github.com/RCooLeR/UgosBridge/blob/master/bridge/README.md)
-· [Home Assistant cards](https://github.com/RCooLeR/UgosBridge/blob/master/ha-cards/README.md)
+Prometheus metrics are served on `:9877` by default. MQTT/Home Assistant export is optional and enabled with environment variables.
 
-## Docker Compose
+- Images for `linux/amd64` and `linux/arm64`.
+- Published as `rcooler/ugos-bridge`. `rcooler/ugos-exporter` is the former name and receives the same images; new installations should use `rcooler/ugos-bridge`.
+- [Bridge documentation](https://github.com/RCooLeR/UgosBridge/blob/master/bridge/README.md) · [Home Assistant cards](https://github.com/RCooLeR/UgosBridge/blob/master/ha-cards/README.md) · [GitHub](https://github.com/RCooLeR/UgosBridge)
+
+## [Changelog](https://github.com/RCooLeR/UgosBridge/blob/master/CHANGELOG.md)
+
+### 1.0.7 - 2026-10-12
+
+- Updated Vite to 8.3.4 and Simple Icons to 16.34.0 and regenerated both Home Assistant card bundles. The bridge runtime and configuration are unchanged.
+
+### 1.0.6 - 2026-10-12
+
+- Security update: Go 1.27.2 and `golang.org/x/net` 0.60.0 with the October HTTP and TLS fixes.
+- Updated Go dependencies (Prometheus client 1.25, `urfave/cli` 3.14) and the Debian 13.7 runtime image.
+- Updated the card build dependencies and regenerated both Home Assistant card bundles.
+- Public metrics, configuration, and Home Assistant card behavior are unchanged.
+
+Full history: [CHANGELOG.md](https://github.com/RCooLeR/UgosBridge/blob/master/CHANGELOG.md) · [GitHub Releases](https://github.com/RCooLeR/UgosBridge/releases)
+
+## Installation
+
+### Docker Compose
 
 ```yaml
 services:
@@ -45,12 +59,7 @@ services:
       - /var/run/libvirt:/var/run/libvirt:ro
 ```
 
-UGOS Pro 1.19 and later reports `invalid configuration file` when its Docker
-Projects UI encounters `- /:/rootfs:ro`. Omit that bind when using the UI. It
-only affects optional host `/` filesystem telemetry (byte, inode, and read-only
-series); `/volume1`, `/volume2`, and all other configured bridge telemetry
-remain available. The bind remains valid for deployments managed outside the
-UGOS Docker Projects UI.
+### MQTT and Home Assistant
 
 Enable MQTT/Home Assistant discovery by setting:
 
@@ -65,5 +74,30 @@ Enable MQTT/Home Assistant discovery by setting:
       UGOS_BRIDGE_MQTT_ENTITY_GRACE: "360s"
 ```
 
-UgosBridge is an unofficial compatibility project and is not affiliated with,
-endorsed by, or sponsored by UGREEN.
+Keep `UGOS_BRIDGE_HOST_NAME`, the MQTT client ID and the topic prefix fixed once Home Assistant has discovered the devices; they are part of the entity identities.
+
+### Prometheus scrape job
+
+```yaml
+  - job_name: 'ugos-bridge'
+    static_configs:
+      - targets: ['ugos-bridge:9877']
+```
+
+### Endpoints
+
+```text
+http://localhost:9877/metrics
+http://localhost:9877/healthz
+```
+
+## PS
+
+- UGOS Pro 1.19 and later reports `invalid configuration file` when its Docker Projects UI encounters `- /:/rootfs:ro`. Omit that bind when using the UI. It only affects optional host `/` filesystem telemetry (byte, inode, and read-only series); `/volume1`, `/volume2`, and all other configured bridge telemetry remain available. The bind remains valid for deployments managed outside the UGOS Docker Projects UI.
+- `/healthz` reports that the process is alive. Watch the `ugos_bridge_up` metric to know whether collection works.
+- The Docker socket is mounted read-only and the bridge only reads from the Docker Engine API. The HTTP listener has no authentication; keep port `9877` on a private network.
+- Reference device: UGREEN DXP6800 Pro.
+
+## Legal
+
+MIT licensed. UgosBridge is an unofficial DIY open-source project and is not affiliated with, endorsed by, or sponsored by UGREEN. UGREEN, UGOS, and related product names are trademarks of their respective owners and are used only to describe compatibility and integration.
