@@ -6,17 +6,49 @@ on:
       - "v*"
 
 permissions:
-  contents: write
-  id-token: write
-  attestations: write
-  artifact-metadata: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify release tag is on master
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git merge-base --is-ancestor HEAD origin/master
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: bridge/go.mod
+          check-latest: true
+          cache: true
+          cache-dependency-path: bridge/go.sum
+
+      - name: Vet and test
+        run: |
+          go -C bridge vet ./...
+          go -C bridge test -race -count=1 ./...
+
   goreleaser:
+    needs: verify
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

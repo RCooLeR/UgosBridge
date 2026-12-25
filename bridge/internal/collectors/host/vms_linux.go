@@ -3,8 +3,10 @@
 package hostcollector
 
 import (
+	"bytes"
 	"context"
 	"encoding/xml"
+	"fmt"
 	"os/exec"
 	"path"
 	"sort"
@@ -34,16 +36,25 @@ type virshDomainXML struct {
 	} `xml:"devices"`
 }
 
-func (c *Collector) collectVirtualMachinesLocked(ctx context.Context, elapsed float64) []model.VirtualMachineSnapshot {
+func (c *Collector) collectVirtualMachines(ctx context.Context, elapsed float64) []model.VirtualMachineSnapshot {
 	if !c.cfg.VMsEnabled {
 		return nil
 	}
 
 	domains, err := c.virshDomainNames(ctx)
 	if err != nil || len(domains) == 0 {
+		c.mu.Lock()
 		c.lastVM = map[string]vmSample{}
+		c.mu.Unlock()
 		return nil
 	}
+
+	c.mu.Lock()
+	prevSamples := make(map[string]vmSample, len(c.lastVM))
+	for key, val := range c.lastVM {
+		prevSamples[key] = val
+	}
+	c.mu.Unlock()
 
 	stats := c.virshDomainStats(ctx, domains)
 	nextSamples := make(map[string]vmSample, len(domains))
@@ -59,7 +70,7 @@ func (c *Collector) collectVirtualMachinesLocked(ctx context.Context, elapsed fl
 		}
 		if stat.cpuTimeSeconds > 0 {
 			vm.CPUTimeSeconds = stat.cpuTimeSeconds
-			if prev, ok := c.lastVM[domain]; ok && elapsed > 0 && stat.cpuTimeSeconds >= prev.cpuTimeSeconds {
+			if prev, ok := prevSamples[domain]; ok && elapsed > 0 && stat.cpuTimeSeconds >= prev.cpuTimeSeconds {
 				vm.CPUPercent = ((stat.cpuTimeSeconds - prev.cpuTimeSeconds) / elapsed) * 100
 			}
 		}
@@ -86,7 +97,9 @@ func (c *Collector) collectVirtualMachinesLocked(ctx context.Context, elapsed fl
 		result = append(result, vm)
 	}
 
+	c.mu.Lock()
 	c.lastVM = nextSamples
+	c.mu.Unlock()
 	sort.Slice(result, func(i, j int) bool {
 		if result[i].Running == result[j].Running {
 			return result[i].Name < result[j].Name
@@ -130,7 +143,7 @@ type vmStats struct {
 }
 
 func (c *Collector) virshDomainStats(ctx context.Context, domains []string) map[string]vmStats {
-	args := []string{"domstats", "--raw", "--state", "--cpu-total", "--balloon", "--vcpu", "--block", "--interface"}
+	args := []string{"domstats", "--raw", "--state", "--cpu-total", "--balloon", "--vcpu", "--block", "--interface", "--"}
 	args = append(args, domains...)
 	out, err := c.runVirsh(ctx, args...)
 	if err != nil {
@@ -235,7 +248,7 @@ func (c *Collector) virtualMachineDefinition(ctx context.Context, domain string)
 		State:    "unknown",
 	}
 
-	out, err := c.runVirsh(ctx, "dumpxml", domain)
+	out, err := c.runVirsh(ctx, "dumpxml", "--", domain)
 	if err != nil {
 		return vm
 	}
@@ -301,6 +314,30 @@ func nameFromSourcePath(sourcePath string) string {
 	return base
 }
 
+type boundedBuffer struct {
+	buf       bytes.Buffer
+	limit     int
+	truncated bool
+}
+
+func (b *boundedBuffer) Write(p []byte) (int, error) {
+	if b.limit <= 0 {
+		return len(p), nil
+	}
+	remaining := b.limit - b.buf.Len()
+	if remaining <= 0 {
+		b.truncated = true
+		return len(p), nil
+	}
+	if len(p) > remaining {
+		_, _ = b.buf.Write(p[:remaining])
+		b.truncated = true
+		return len(p), nil
+	}
+	_, _ = b.buf.Write(p)
+	return len(p), nil
+}
+
 func (c *Collector) runVirsh(ctx context.Context, args ...string) (string, error) {
 	timeoutCtx, cancel := context.WithTimeout(ctx, c.cfg.VirshTimeout)
 	defer cancel()
@@ -312,8 +349,20 @@ func (c *Collector) runVirsh(ctx context.Context, args ...string) (string, error
 	fullArgs = append(fullArgs, args...)
 
 	cmd := exec.CommandContext(timeoutCtx, c.cfg.VirshPath, fullArgs...)
-	out, err := cmd.CombinedOutput()
-	return string(out), err
+	stdout := &boundedBuffer{limit: 4 << 20}
+	stderr := &boundedBuffer{limit: 64 << 10}
+	cmd.Stdout = stdout
+	cmd.Stderr = stderr
+	if err := cmd.Run(); err != nil {
+		if msg := strings.TrimSpace(stderr.buf.String()); msg != "" {
+			return "", fmt.Errorf("%w: %s", err, msg)
+		}
+		return "", err
+	}
+	if stdout.truncated {
+		return "", fmt.Errorf("virsh output exceeded %d bytes", stdout.limit)
+	}
+	return stdout.buf.String(), nil
 }
 
 func parseVirshDomainHeader(line string) string {

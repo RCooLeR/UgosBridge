@@ -347,7 +347,7 @@ func (p *Publisher) beginAvailabilityReplay(client mqtt.Client) {
 	p.replayReadyGeneration.Store(0)
 	p.connectedAt.Store(time.Now().UnixNano())
 
-	if owner := p.probeAvailability(client); owner != "" {
+	if owner := p.probeAvailability(client, generation); owner != "" {
 		p.blockedGeneration.Store(generation)
 		p.log.Error().
 			Str("topic", p.availabilityTopic).
@@ -362,8 +362,7 @@ func (p *Publisher) beginAvailabilityReplay(client mqtt.Client) {
 
 func (p *Publisher) publishAvailabilityBarrier(client mqtt.Client, generation uint64) error {
 	token := client.Publish(p.availabilityTopic, p.cfg.QoS, true, "offline")
-	token.Wait()
-	if err := token.Error(); err != nil {
+	if err := p.waitPublish(token); err != nil {
 		return err
 	}
 	if p.connectionGeneration.Load() == generation {
@@ -399,7 +398,7 @@ func (p *Publisher) Close() {
 	p.closing.Store(true)
 	if generation := p.connectionGeneration.Load(); generation != 0 && p.replayReadyGeneration.Load() == generation {
 		token := p.client.Publish(p.availabilityTopic, p.cfg.QoS, true, "offline")
-		token.Wait()
+		_ = p.waitPublish(token)
 	}
 	p.client.Disconnect(250)
 }
@@ -424,7 +423,7 @@ func (p *Publisher) PublishSnapshot(snapshot model.Snapshot) error {
 		}
 		// Re-probe instead of trusting the last message: a stale queued
 		// payload could make a foreign bridge look offline.
-		if owner := p.probeAvailability(p.client); owner != "" {
+		if owner := p.probeAvailability(p.client, generation); owner != "" {
 			return fmt.Errorf("%w: %s holds %q", ErrAvailabilityConflict, owner, p.availabilityTopic)
 		}
 		if err := p.publishAvailabilityBarrier(p.client, generation); err != nil {
@@ -1531,7 +1530,21 @@ func (p *Publisher) publishRawWithRetainIfChanged(topic string, payload string, 
 
 func (p *Publisher) publishRawWithRetain(topic string, payload string, retained bool) error {
 	token := p.client.Publish(topic, p.cfg.QoS, retained, payload)
-	token.Wait()
+	return p.waitPublish(token)
+}
+
+func (p *Publisher) publishTimeout() time.Duration {
+	if p.cfg.ConnectTimeout > 0 {
+		return p.cfg.ConnectTimeout
+	}
+	return 5 * time.Second
+}
+
+func (p *Publisher) waitPublish(token mqtt.Token) error {
+	timeout := p.publishTimeout()
+	if !waitToken(token, timeout) {
+		return fmt.Errorf("MQTT publish timed out after %s", timeout)
+	}
 	return token.Error()
 }
 

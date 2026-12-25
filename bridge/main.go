@@ -202,6 +202,7 @@ func buildFlags() []cli.Flag {
 		&cli.StringFlag{Name: "mqtt-client-id", Value: "ugos-bridge", Sources: envVars("MQTT_CLIENT_ID", "UGOS_BRIDGE_MQTT_CLIENT_ID")},
 		&cli.StringFlag{Name: "mqtt-username", Sources: envVars("MQTT_USERNAME", "UGOS_BRIDGE_MQTT_USER")},
 		&cli.StringFlag{Name: "mqtt-password", Sources: envVars("MQTT_PASSWORD", "UGOS_BRIDGE_MQTT_PASS")},
+		&cli.StringFlag{Name: "mqtt-password-file", Sources: envVars("MQTT_PASSWORD_FILE", "UGOS_BRIDGE_MQTT_PASS_FILE")},
 		&cli.StringFlag{Name: "mqtt-topic-prefix", Value: "ugos_bridge", Sources: envVars("MQTT_TOPIC_PREFIX", "UGOS_BRIDGE_MQTT_TOPIC_PREFIX")},
 		&cli.StringFlag{Name: "mqtt-identity-scope", Value: string(hamqtt.IdentityScopeGlobal), Sources: envVars("UGOS_BRIDGE_MQTT_IDENTITY_SCOPE")},
 		&cli.StringFlag{Name: "homeassistant-discovery-prefix", Value: "homeassistant", Sources: envVars("HOMEASSISTANT_DISCOVERY_PREFIX", "UGOS_BRIDGE_MQTT_DISCOVERY_PREFIX")},
@@ -241,6 +242,28 @@ func envVars(values ...string) cli.ValueSourceChain {
 }
 
 func configFromCLI(c *cli.Command) (config, error) {
+	scrapeInterval := c.Duration("scrape-interval")
+	if scrapeInterval <= 0 {
+		return config{}, fmt.Errorf("scrape-interval must be greater than zero")
+	}
+	metricsPath := strings.TrimSpace(c.String("metrics-path"))
+	if metricsPath == "" || !strings.HasPrefix(metricsPath, "/") {
+		return config{}, fmt.Errorf("metrics-path must start with '/'")
+	}
+	switch metricsPath {
+	case "/healthz", "/api/processes", "/api/vms":
+		return config{}, fmt.Errorf("metrics-path %q conflicts with a built-in HTTP route", metricsPath)
+	}
+	mqttPassword := c.String("mqtt-password")
+	if strings.TrimSpace(mqttPassword) == "" {
+		if passwordFile := strings.TrimSpace(c.String("mqtt-password-file")); passwordFile != "" {
+			loaded, readErr := readSecretFile(passwordFile)
+			if readErr != nil {
+				return config{}, fmt.Errorf("mqtt-password-file: %w", readErr)
+			}
+			mqttPassword = loaded
+		}
+	}
 	qos := c.Uint("mqtt-qos")
 	if qos > 2 {
 		return config{}, fmt.Errorf("mqtt-qos must be 0, 1, or 2")
@@ -286,8 +309,8 @@ func configFromCLI(c *cli.Command) (config, error) {
 
 	return config{
 		ListenAddress:                c.String("listen-address"),
-		MetricsPath:                  c.String("metrics-path"),
-		ScrapeInterval:               c.Duration("scrape-interval"),
+		MetricsPath:                  metricsPath,
+		ScrapeInterval:               scrapeInterval,
 		DockerHost:                   c.String("docker-host"),
 		DockerTimeout:                c.Duration("docker-timeout"),
 		ProjectLabel:                 c.String("project-label"),
@@ -298,7 +321,7 @@ func configFromCLI(c *cli.Command) (config, error) {
 		MQTTBroker:                   c.String("mqtt-broker"),
 		MQTTClientID:                 c.String("mqtt-client-id"),
 		MQTTUsername:                 c.String("mqtt-username"),
-		MQTTPassword:                 c.String("mqtt-password"),
+		MQTTPassword:                 mqttPassword,
 		MQTTTopicPrefix:              c.String("mqtt-topic-prefix"),
 		MQTTIdentityScope:            identityScope,
 		DiscoveryPrefix:              c.String("homeassistant-discovery-prefix"),
@@ -434,6 +457,9 @@ func run(ctx context.Context, cfg config) error {
 		Addr:                cfg.ListenAddress,
 		Handler:             mux,
 		ReadHeaderTimeout:   5 * time.Second,
+		ReadTimeout:         15 * time.Second,
+		WriteTimeout:        30 * time.Second,
+		IdleTimeout:         60 * time.Second,
 		MaxHeaderValueCount: 100,
 	}
 
@@ -504,6 +530,25 @@ func run(ctx context.Context, cfg config) error {
 			collectOnce()
 		}
 	}
+}
+
+func readSecretFile(path string) (string, error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return "", err
+	}
+	if !info.Mode().IsRegular() {
+		return "", fmt.Errorf("%q must be a regular file", path)
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+	value := strings.TrimSpace(strings.TrimPrefix(string(raw), "\uFEFF"))
+	if value == "" {
+		return "", fmt.Errorf("%q is empty", path)
+	}
+	return value, nil
 }
 
 func parseFlexibleDuration(raw string) (time.Duration, error) {

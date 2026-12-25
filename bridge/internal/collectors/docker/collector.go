@@ -35,6 +35,7 @@ type Collector struct {
 	oomEventsMu         sync.Mutex
 	oomEventsByID       map[string]uint64
 	lastOOMEventsLookup time.Time
+	hasOOMEventsLookup  bool
 }
 
 func New(client DockerClient, cfg Config) *Collector {
@@ -71,6 +72,9 @@ func (c *Collector) Collect(ctx context.Context) (model.Snapshot, error) {
 	containers, err := c.client.ListContainers(ctx, c.cfg.DetailedContainerStats)
 	if err != nil {
 		return model.Snapshot{CollectedAt: collectedAt}, err
+	}
+	if c.cfg.DetailedContainerStats {
+		c.pruneOOMEvents(containers)
 	}
 
 	result := make([]model.ContainerSnapshot, len(containers))
@@ -152,12 +156,32 @@ func (c *Collector) Collect(ctx context.Context) (model.Snapshot, error) {
 }
 
 func (c *Collector) collectOOMEvents(ctx context.Context, collectedAt time.Time) (map[string]uint64, error) {
+	until := collectedAt.UTC().Truncate(time.Second)
+
+	c.oomEventsMu.Lock()
+	since := c.lastOOMEventsLookup.UTC().Truncate(time.Second)
+	hasLookup := c.hasOOMEventsLookup
+	existing := cloneOOMEvents(c.oomEventsByID)
+	c.oomEventsMu.Unlock()
+
+	querySince := since
+	if hasLookup {
+		// Docker /events since/until parameters are second-granularity and inclusive;
+		// start at since+1s so boundary-second OOM events are not double-counted.
+		querySince = since.Add(time.Second)
+	}
+	if until.Before(querySince) {
+		return existing, nil
+	}
+	events, err := c.client.ContainerOOMEvents(ctx, querySince, until)
+	if err != nil {
+		return existing, err
+	}
+
 	c.oomEventsMu.Lock()
 	defer c.oomEventsMu.Unlock()
-
-	events, err := c.client.ContainerOOMEvents(ctx, c.lastOOMEventsLookup, collectedAt)
-	if err != nil {
-		return cloneOOMEvents(c.oomEventsByID), err
+	if c.oomEventsByID == nil {
+		c.oomEventsByID = make(map[string]uint64)
 	}
 	for _, event := range events {
 		if event.Actor.ID == "" {
@@ -165,8 +189,25 @@ func (c *Collector) collectOOMEvents(ctx context.Context, collectedAt time.Time)
 		}
 		c.oomEventsByID[event.Actor.ID]++
 	}
-	c.lastOOMEventsLookup = collectedAt
+	if !c.hasOOMEventsLookup || until.After(c.lastOOMEventsLookup) {
+		c.lastOOMEventsLookup = until
+		c.hasOOMEventsLookup = true
+	}
 	return cloneOOMEvents(c.oomEventsByID), nil
+}
+
+func (c *Collector) pruneOOMEvents(containers []dockerapi.ContainerSummary) {
+	active := make(map[string]struct{}, len(containers))
+	for _, container := range containers {
+		active[container.ID] = struct{}{}
+	}
+	c.oomEventsMu.Lock()
+	defer c.oomEventsMu.Unlock()
+	for id := range c.oomEventsByID {
+		if _, ok := active[id]; !ok {
+			delete(c.oomEventsByID, id)
+		}
+	}
 }
 
 func aggregateProjects(containers []model.ContainerSnapshot) []model.ProjectSnapshot {

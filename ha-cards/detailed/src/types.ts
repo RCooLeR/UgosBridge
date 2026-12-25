@@ -69,7 +69,7 @@ export interface FanSpeedReading {
 export interface UtilizationSummaryCard extends BaseSummaryCard {
   kind: 'cpu' | 'gpu';
   valuePercent: number;
-  temperatureCelsius: number;
+  temperatureCelsius?: number;
   fanSpeeds?: FanSpeedReading[];
 }
 

@@ -178,7 +178,9 @@ export class UgreenNasCard extends LitElement {
             </div>
             <div class="mini-value">${formatPercent(summary.valuePercent)}</div>
             ${this.renderLineIndicator(summary.valuePercent, summary.accent)}
-            <div class="mini-footer positive">${formatTemperature(summary.temperatureCelsius)}</div>
+            <div class="mini-footer positive">
+              ${summary.temperatureCelsius !== undefined ? formatTemperature(summary.temperatureCelsius) : 'Unavailable'}
+            </div>
             ${this.renderFanSpeeds(summary.fanSpeeds)}
           </div>
         `;

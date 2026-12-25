@@ -1,4 +1,5 @@
 # syntax=docker/dockerfile:1
+# check=error=true
 
 FROM debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
@@ -9,9 +10,11 @@ RUN apt-get update \
     && packages="ca-certificates libvirt-clients nut-client" \
     && if [ "$TARGETARCH" = "amd64" ]; then packages="$packages intel-gpu-tools"; fi \
     && DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y $packages \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 ugos \
+    && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin ugos
 
-COPY --link $TARGETPLATFORM/ugos-bridge /usr/local/bin/ugos-bridge
+COPY --link --chmod=0555 $TARGETPLATFORM/ugos-bridge /usr/local/bin/ugos-bridge
 
 EXPOSE 9877
 STOPSIGNAL SIGTERM

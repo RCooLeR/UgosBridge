@@ -148,7 +148,7 @@ func (c *Client) ListContainers(ctx context.Context, includeSize bool) ([]Contai
 
 func (c *Client) ContainerStats(ctx context.Context, containerID string) (ContainerStats, error) {
 	var stats ContainerStats
-	if err := c.getJSON(ctx, fmt.Sprintf("/containers/%s/stats", containerID), map[string]string{"stream": "false"}, &stats); err != nil {
+	if err := c.getJSON(ctx, fmt.Sprintf("/containers/%s/stats", url.PathEscape(containerID)), map[string]string{"stream": "false"}, &stats); err != nil {
 		return ContainerStats{}, err
 	}
 	return stats, nil
@@ -156,7 +156,7 @@ func (c *Client) ContainerStats(ctx context.Context, containerID string) (Contai
 
 func (c *Client) ContainerInspect(ctx context.Context, containerID string) (ContainerInspect, error) {
 	var inspect ContainerInspect
-	if err := c.getJSON(ctx, fmt.Sprintf("/containers/%s/json", containerID), nil, &inspect); err != nil {
+	if err := c.getJSON(ctx, fmt.Sprintf("/containers/%s/json", url.PathEscape(containerID)), nil, &inspect); err != nil {
 		return ContainerInspect{}, err
 	}
 	return inspect, nil
@@ -179,7 +179,7 @@ func (c *Client) ContainerOOMEvents(ctx context.Context, since time.Time, until 
 	}
 	defer resp.Body.Close()
 
-	decoder := json.NewDecoder(resp.Body)
+	decoder := json.NewDecoder(io.LimitReader(resp.Body, 8<<20))
 	events := make([]ContainerEvent, 0, 4)
 	for {
 		var event ContainerEvent
@@ -197,7 +197,7 @@ func (c *Client) ContainerOOMEvents(ctx context.Context, since time.Time, until 
 
 func (c *Client) get(ctx context.Context, endpoint string, query map[string]string) (*http.Response, error) {
 	target := *c.baseURL
-	target.Path = endpoint
+	target.Path = strings.TrimRight(c.baseURL.Path, "/") + endpoint
 
 	values := url.Values{}
 	for key, value := range query {
@@ -230,7 +230,7 @@ func (c *Client) getJSON(ctx context.Context, endpoint string, query map[string]
 		return err
 	}
 	defer resp.Body.Close()
-	return json.NewDecoder(resp.Body).Decode(dst)
+	return json.NewDecoder(io.LimitReader(resp.Body, 32<<20)).Decode(dst)
 }
 
 func buildHTTPClient(endpoint string, timeout time.Duration) (*http.Client, *url.URL, error) {
@@ -246,6 +246,9 @@ func buildHTTPClient(endpoint string, timeout time.Duration) (*http.Client, *url
 		return nil, nil, fmt.Errorf("parse docker host: %w", err)
 	}
 
+	noRedirect := func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
 	switch parsed.Scheme {
 	case "unix":
 		socketPath := parsed.Path
@@ -253,7 +256,8 @@ func buildHTTPClient(endpoint string, timeout time.Duration) (*http.Client, *url
 			return nil, nil, fmt.Errorf("unix docker host requires a socket path")
 		}
 		client := &http.Client{
-			Timeout: timeout,
+			Timeout:       timeout,
+			CheckRedirect: noRedirect,
 			Transport: &http.Transport{
 				DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
 					return (&net.Dialer{Timeout: timeout}).DialContext(ctx, "unix", socketPath)
@@ -264,9 +268,9 @@ func buildHTTPClient(endpoint string, timeout time.Duration) (*http.Client, *url
 		return client, baseURL, nil
 	case "tcp":
 		baseURL, _ := url.Parse("http://" + strings.TrimPrefix(endpoint, "tcp://"))
-		return &http.Client{Timeout: timeout}, baseURL, nil
+		return &http.Client{Timeout: timeout, CheckRedirect: noRedirect}, baseURL, nil
 	case "http", "https":
-		return &http.Client{Timeout: timeout}, parsed, nil
+		return &http.Client{Timeout: timeout, CheckRedirect: noRedirect}, parsed, nil
 	case "npipe":
 		return nil, nil, fmt.Errorf("docker host %q uses npipe, which is not supported by this bridge; use tcp:// or run it on a unix socket host", endpoint)
 	default:

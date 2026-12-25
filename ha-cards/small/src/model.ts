@@ -163,7 +163,7 @@ export const buildMiniDashboardModel = (
       icon: 'chip',
       accent: THEME_COLORS.blue,
       value: formatPercent(cpu?.valuePercent ?? 0),
-      secondary: cpu ? formatTemperature(cpu.temperatureCelsius) : 'Unavailable',
+      secondary: cpu?.temperatureCelsius !== undefined ? formatTemperature(cpu.temperatureCelsius) : 'Unavailable',
       progress: clampProgress((cpu?.valuePercent ?? 0) / 100),
       fanSpeeds: cpu?.fanSpeeds
     },
@@ -182,7 +182,7 @@ export const buildMiniDashboardModel = (
       icon: 'gpu',
       accent: THEME_COLORS.green,
       value: gpu ? formatPercent(gpu.valuePercent) : 'N/A',
-      secondary: gpu ? formatTemperature(gpu.temperatureCelsius) : 'Unavailable',
+      secondary: gpu?.temperatureCelsius !== undefined ? formatTemperature(gpu.temperatureCelsius) : 'Unavailable',
       progress: clampProgress((gpu?.valuePercent ?? 0) / 100)
     },
     {

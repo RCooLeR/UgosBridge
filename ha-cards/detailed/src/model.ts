@@ -703,7 +703,7 @@ export const createEmptyDashboardModel = (): NasDashboardModel => ({
     lastUpdated: 'Unavailable'
   },
   hardwareSummary: [
-    { kind: 'cpu', title: 'CPU', accent: THEME_COLORS.blue, valuePercent: 0, temperatureCelsius: 0, series: [0, 0, 0, 0, 0, 0] },
+    { kind: 'cpu', title: 'CPU', accent: THEME_COLORS.blue, valuePercent: 0, series: [0, 0, 0, 0, 0, 0] },
     { kind: 'ram', title: 'RAM', accent: THEME_COLORS.purple, valuePercent: 0, usedBytes: 0, totalBytes: 0, series: [0, 0, 0, 0, 0, 0] },
     {
       kind: 'system-load',
