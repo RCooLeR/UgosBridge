@@ -270,14 +270,14 @@ func (c *Collector) Collect(ctx context.Context) (model.HostSnapshot, error) {
 	snapshot.Networks = c.collectNetworksLocked(now, netdev)
 	snapshot.Disks = c.collectDisksLocked(now, diskstats)
 	snapshot.Processes = c.collectProcessesLocked(elapsed)
-	snapshot.VMs = c.collectVirtualMachinesLocked(ctx, elapsed)
 	c.lastAt = now
 	c.mu.Unlock()
 
+	snapshot.VMs = c.collectVirtualMachines(ctx, elapsed)
 	snapshot.Filesystems = c.collectFilesystems(mounts)
 	snapshot.Arrays = c.collectArrays(mdstat, mounts)
 	snapshot.Bonds = c.collectBonds()
-	snapshot.GPUs = c.collectGPUs()
+	snapshot.GPUs = c.collectGPUs(ctx)
 	snapshot.Sensors = c.collectSensors()
 	c.smoothTemperatureSensors(now, snapshot.Sensors)
 	snapshot.Cooling = c.collectCoolingDevices()
@@ -371,12 +371,12 @@ func (c *Collector) collectFilesystems(mounts map[string]mountEntry) []model.Fil
 	return result
 }
 
-func (c *Collector) attachIntelGPUTopMetrics(gpus []model.GPUSnapshot) {
+func (c *Collector) attachIntelGPUTopMetrics(ctx context.Context, gpus []model.GPUSnapshot) {
 	if !c.cfg.IntelGPUTopEnabled || len(gpus) == 0 {
 		return
 	}
 
-	sample, err := c.collectIntelGPUTopSample()
+	sample, err := c.collectIntelGPUTopSample(ctx)
 	if err != nil {
 		return
 	}
@@ -423,8 +423,8 @@ func (c *Collector) attachIntelGPUTopMetrics(gpus []model.GPUSnapshot) {
 	}
 }
 
-func (c *Collector) collectIntelGPUTopSample() (intelGPUTopSample, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), c.cfg.IntelGPUTopPeriod+2*time.Second)
+func (c *Collector) collectIntelGPUTopSample(parent context.Context) (intelGPUTopSample, error) {
+	ctx, cancel := context.WithTimeout(parent, c.cfg.IntelGPUTopPeriod+2*time.Second)
 	defer cancel()
 
 	args := []string{"-J", "-s", strconv.Itoa(int(c.cfg.IntelGPUTopPeriod.Milliseconds()))}
@@ -444,19 +444,39 @@ func (c *Collector) collectIntelGPUTopSample() (intelGPUTopSample, error) {
 	if err := cmd.Start(); err != nil {
 		return intelGPUTopSample{}, err
 	}
-	defer func() {
-		_ = cmd.Process.Kill()
-		_ = cmd.Wait()
+
+	stderrDone := make(chan string, 1)
+	go func() {
+		rawErr, _ := io.ReadAll(io.LimitReader(stderr, 16<<10))
+		_, _ = io.Copy(io.Discard, stderr)
+		stderrDone <- strings.TrimSpace(string(rawErr))
 	}()
 
-	scanner := bufio.NewScanner(stdout)
-	scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
+	var (
+		waited    bool
+		stderrMsg string
+	)
+	cleanup := func() {
+		if waited {
+			return
+		}
+		waited = true
+		_ = cmd.Process.Kill()
+		_ = cmd.Wait()
+		stderrMsg = <-stderrDone
+	}
+	defer cleanup()
+
+	const maxGPUTopOutputBytes = 1 << 20
+	scanner := bufio.NewScanner(io.LimitReader(stdout, maxGPUTopOutputBytes))
+	scanner.Buffer(make([]byte, 0, 64*1024), maxGPUTopOutputBytes)
 	var output strings.Builder
 	for scanner.Scan() {
+		if output.Len() > 0 {
+			output.WriteByte('\n')
+		}
 		output.WriteString(scanner.Text())
-		trimmed := strings.TrimSuffix(strings.TrimSpace(output.String()), ",")
-		var sample intelGPUTopSample
-		if err := json.Unmarshal([]byte(trimmed), &sample); err == nil {
+		if sample, ok := parseIntelGPUTopSample(output.String()); ok {
 			return sample, nil
 		}
 	}
@@ -464,11 +484,29 @@ func (c *Collector) collectIntelGPUTopSample() (intelGPUTopSample, error) {
 		return intelGPUTopSample{}, err
 	}
 
-	rawErr, _ := io.ReadAll(stderr)
-	if len(rawErr) > 0 {
-		return intelGPUTopSample{}, fmt.Errorf("%s", strings.TrimSpace(string(rawErr)))
+	cleanup()
+	if stderrMsg != "" {
+		return intelGPUTopSample{}, fmt.Errorf("%s", stderrMsg)
 	}
 	return intelGPUTopSample{}, fmt.Errorf("no intel_gpu_top sample received")
+}
+
+// parseIntelGPUTopSample accepts both legacy object-stream JSON ({...},) and
+// Debian 13+ JSON array stream output ([{...}, ...]) emitted by intel_gpu_top -J.
+func parseIntelGPUTopSample(raw string) (intelGPUTopSample, bool) {
+	trimmed := strings.TrimSpace(raw)
+	trimmed = strings.TrimPrefix(trimmed, "[")
+	trimmed = strings.TrimSpace(trimmed)
+	trimmed = strings.TrimSuffix(trimmed, "]")
+	trimmed = strings.TrimSuffix(strings.TrimSpace(trimmed), ",")
+	if !strings.HasPrefix(trimmed, "{") {
+		return intelGPUTopSample{}, false
+	}
+	var sample intelGPUTopSample
+	if err := json.Unmarshal([]byte(trimmed), &sample); err != nil {
+		return intelGPUTopSample{}, false
+	}
+	return sample, true
 }
 
 func (c *Collector) resolveIntelGPUTargetIndex(gpus []model.GPUSnapshot) int {
@@ -620,6 +658,9 @@ func (c *Collector) collectNetworksLocked(now time.Time, netdev procfs.NetDev) [
 
 		sysBase := filepath.Join(c.cfg.SysFS, "class", "net", name)
 		speed, _ := readIntFile(filepath.Join(sysBase, "speed"))
+		if speed < 0 {
+			speed = 0
+		}
 		mtu, _ := readIntFile(filepath.Join(sysBase, "mtu"))
 		carrier, _ := readIntFile(filepath.Join(sysBase, "carrier"))
 
@@ -678,7 +719,7 @@ func (c *Collector) collectBonds() []model.BondSnapshot {
 			Primary:     strings.TrimSpace(readTextFile(filepath.Join(bondingPath, "primary"))),
 			MIIStatus:   strings.TrimSpace(readTextFile(filepath.Join(bondingPath, "mii_status"))),
 			OperState:   strings.TrimSpace(readTextFile(filepath.Join(sysBase, "operstate"))),
-			SpeedMbps:   readIntFileOrZero(filepath.Join(sysBase, "speed")),
+			SpeedMbps:   max(readIntFileOrZero(filepath.Join(sysBase, "speed")), 0),
 			Carrier:     readIntFileOrZero(filepath.Join(sysBase, "carrier")) == 1,
 			Slaves:      make([]model.BondSlaveSnapshot, 0, len(slaveNames)),
 		}
@@ -690,7 +731,7 @@ func (c *Collector) collectBonds() []model.BondSnapshot {
 				MIIStatus: strings.TrimSpace(readTextFile(filepath.Join(slaveBase, "bonding_slave", "mii_status"))),
 				OperState: strings.TrimSpace(readTextFile(filepath.Join(slaveBase, "operstate"))),
 				Duplex:    strings.TrimSpace(readTextFile(filepath.Join(slaveBase, "duplex"))),
-				SpeedMbps: readIntFileOrZero(filepath.Join(slaveBase, "speed")),
+				SpeedMbps: max(readIntFileOrZero(filepath.Join(slaveBase, "speed")), 0),
 				Carrier:   readIntFileOrZero(filepath.Join(slaveBase, "carrier")) == 1,
 				Active:    slaveName == activeSlave,
 			})
@@ -804,7 +845,7 @@ func (c *Collector) networkMaster(name string) string {
 	return filepath.Base(target)
 }
 
-func (c *Collector) collectGPUs() []model.GPUSnapshot {
+func (c *Collector) collectGPUs(ctx context.Context) []model.GPUSnapshot {
 	if strings.TrimSpace(c.cfg.DRIPath) != "" {
 		if _, err := os.Stat(c.cfg.DRIPath); err != nil {
 			return nil
@@ -859,7 +900,7 @@ func (c *Collector) collectGPUs() []model.GPUSnapshot {
 	}
 
 	sort.Slice(result, func(i, j int) bool { return result[i].Name < result[j].Name })
-	c.attachIntelGPUTopMetrics(result)
+	c.attachIntelGPUTopMetrics(ctx, result)
 	return result
 }
 
@@ -1322,7 +1363,7 @@ func collectSensorGroup(basePath string, chipName string, source string, prefix 
 }
 
 func hwmonTemperatureValue(raw int64) (float64, bool) {
-	if raw <= 0 {
+	if raw == 0 || raw < -50000 || raw > 200000 {
 		return 0, false
 	}
 	return float64(raw) / 1000, true
@@ -1707,13 +1748,13 @@ func findNVMeControllerInPath(path string) string {
 func isPhysicalDisk(name string) bool {
 	switch {
 	case strings.HasPrefix(name, "sd"):
-		return len(name) == 3
+		return isAllLowerAlpha(name[2:])
 	case strings.HasPrefix(name, "hd"):
-		return len(name) == 3
+		return isAllLowerAlpha(name[2:])
 	case strings.HasPrefix(name, "vd"):
-		return len(name) == 3
+		return isAllLowerAlpha(name[2:])
 	case strings.HasPrefix(name, "xvd"):
-		return len(name) == 4
+		return isAllLowerAlpha(name[3:])
 	case strings.HasPrefix(name, "nvme"):
 		return nvmeDiskPattern.MatchString(name)
 	case strings.HasPrefix(name, "mmcblk"):
@@ -1721,6 +1762,18 @@ func isPhysicalDisk(name string) bool {
 	default:
 		return false
 	}
+}
+
+func isAllLowerAlpha(value string) bool {
+	if value == "" {
+		return false
+	}
+	for i := 0; i < len(value); i++ {
+		if value[i] < 'a' || value[i] > 'z' {
+			return false
+		}
+	}
+	return true
 }
 
 func isNVMeController(name string) bool {

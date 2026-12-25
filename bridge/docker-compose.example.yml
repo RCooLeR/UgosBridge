@@ -19,6 +19,10 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 256
+    # Optional non-root mode when host socket GIDs (docker, libvirt, render) are granted via group_add:
+    # user: "10001:10001"
+    # group_add:
+    #   - "999"
     healthcheck:
       test: ["CMD", "/usr/local/bin/ugos-bridge", "healthcheck"]
       interval: 30s
@@ -67,6 +71,8 @@ services:
       UGOS_BRIDGE_MQTT_BROKER: "tcp://host.docker.internal:1883"
       UGOS_BRIDGE_MQTT_USER: "ha"
       UGOS_BRIDGE_MQTT_PASS: "change_me"
+      # Or read the password from a mounted secret file instead of an env var:
+      # UGOS_BRIDGE_MQTT_PASS_FILE: "/run/secrets/mqtt_password"
       # Keep the MQTT client ID and topic prefix fixed across container rebuilds.
       UGOS_BRIDGE_MQTT_CLIENT_ID: "ugos_bridge"
       UGOS_BRIDGE_MQTT_TOPIC_PREFIX: "ugos_bridge"

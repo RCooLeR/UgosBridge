@@ -41,3 +41,33 @@ func TestMaxGPUEngineBusyPercent(t *testing.T) {
 		}
 	})
 }
+
+func TestParseIntelGPUTopSample(t *testing.T) {
+	t.Run("parses Debian 13 JSON array stream prefix", func(t *testing.T) {
+		raw := "[\n{\n  \"engines\": {\n    \"Render/3D\": { \"busy\": 42.5 }\n  }\n},"
+		sample, ok := parseIntelGPUTopSample(raw)
+		if !ok {
+			t.Fatal("parseIntelGPUTopSample() ok = false, want true")
+		}
+		if got := sample.Engines["Render/3D"].Busy; got != 42.5 {
+			t.Fatalf("Render/3D busy = %v, want 42.5", got)
+		}
+	})
+
+	t.Run("parses legacy object stream", func(t *testing.T) {
+		raw := "{\"engines\": {\"Video\": {\"busy\": 18.2}}},"
+		sample, ok := parseIntelGPUTopSample(raw)
+		if !ok {
+			t.Fatal("parseIntelGPUTopSample() ok = false, want true")
+		}
+		if got := sample.Engines["Video"].Busy; got != 18.2 {
+			t.Fatalf("Video busy = %v, want 18.2", got)
+		}
+	})
+
+	t.Run("rejects incomplete object", func(t *testing.T) {
+		if _, ok := parseIntelGPUTopSample("[\n{\"engines\":"); ok {
+			t.Fatal("parseIntelGPUTopSample() ok = true for incomplete JSON")
+		}
+	})
+}

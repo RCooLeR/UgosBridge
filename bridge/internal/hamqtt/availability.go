@@ -51,7 +51,7 @@ func newAvailabilityGuard(probeWait time.Duration) availabilityGuard {
 // their handlers in any order. A failed
 // subscription (for example a publish-only ACL) disables the guard for this
 // connection instead of blocking publication.
-func (p *Publisher) probeAvailability(client mqtt.Client) string {
+func (p *Publisher) probeAvailability(client mqtt.Client, generation uint64) string {
 	p.retained.Store(nil)
 	if p.retainedSeen != nil {
 		select {
@@ -61,7 +61,7 @@ func (p *Publisher) probeAvailability(client mqtt.Client) string {
 	}
 
 	token := client.Subscribe(p.availabilityTopic, p.cfg.QoS, func(c mqtt.Client, msg mqtt.Message) {
-		p.observeAvailability(c, string(msg.Payload()), msg.Retained())
+		p.observeAvailabilityForGeneration(c, generation, string(msg.Payload()), msg.Retained())
 	})
 	if !waitToken(token, p.cfg.ConnectTimeout) || token.Error() != nil || subscriptionRefused(token, p.availabilityTopic) {
 		p.log.Warn().Err(token.Error()).Str("topic", p.availabilityTopic).
@@ -86,6 +86,14 @@ func (p *Publisher) probeAvailability(client mqtt.Client) string {
 // bridge restores its own payload when something else marks it offline, and
 // reports a foreign online payload.
 func (p *Publisher) observeAvailability(client mqtt.Client, payload string, retained bool) {
+	p.observeAvailabilityForGeneration(client, p.connectionGeneration.Load(), payload, retained)
+}
+
+func (p *Publisher) observeAvailabilityForGeneration(client mqtt.Client, callbackGeneration uint64, payload string, retained bool) {
+	currentGeneration := p.connectionGeneration.Load()
+	if callbackGeneration != 0 && currentGeneration != 0 && callbackGeneration != currentGeneration {
+		return
+	}
 	if retained {
 		p.retained.Store(&payload)
 		if p.retainedSeen != nil {
@@ -96,7 +104,7 @@ func (p *Publisher) observeAvailability(client mqtt.Client, payload string, reta
 		}
 	}
 
-	generation := p.connectionGeneration.Load()
+	generation := currentGeneration
 	if generation == 0 || p.committedGeneration.Load() != generation || p.closing.Load() {
 		return
 	}

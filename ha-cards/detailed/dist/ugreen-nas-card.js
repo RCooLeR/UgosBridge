@@ -730,7 +730,7 @@ var ut = ot(lt), S = {
 			title: "CPU",
 			accent: S.blue,
 			valuePercent: c,
-			temperatureCelsius: se ?? 0,
+			temperatureCelsius: se,
 			fanSpeeds: ce.cpu.length > 0 ? ce.cpu : void 0,
 			series: Ne
 		},
@@ -748,7 +748,7 @@ var ut = ot(lt), S = {
 			title: "GPU",
 			accent: S.green,
 			valuePercent: fe,
-			temperatureCelsius: he ?? 0,
+			temperatureCelsius: he,
 			series: Fe
 		}],
 		{
@@ -3580,7 +3580,6 @@ var xr = (e) => At(e)?.unit, H = (e, t) => {
 			title: "CPU",
 			accent: S.blue,
 			valuePercent: 0,
-			temperatureCelsius: 0,
 			series: [
 				0,
 				0,
@@ -4985,7 +4984,9 @@ var ia = "ugreen-nas-card", $ = (e, t = "currentColor", n = "0 0 24 24") => Le`
             </div>
             <div class="mini-value">${X(e.valuePercent)}</div>
             ${this.renderLineIndicator(e.valuePercent, e.accent)}
-            <div class="mini-footer positive">${Pi(e.temperatureCelsius)}</div>
+            <div class="mini-footer positive">
+              ${e.temperatureCelsius === void 0 ? "Unavailable" : Pi(e.temperatureCelsius)}
+            </div>
             ${this.renderFanSpeeds(e.fanSpeeds)}
           </div>
         `;

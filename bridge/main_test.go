@@ -4,6 +4,8 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -185,6 +187,27 @@ func TestCheckHealthRejectsUnhealthyResponse(t *testing.T) {
 func TestCheckHealthValidatesTimeout(t *testing.T) {
 	if err := checkHealth(t.Context(), "http://127.0.0.1/healthz", 0); err == nil {
 		t.Fatal("checkHealth() error = nil, want timeout validation error")
+	}
+}
+
+func TestConfigFromCLI_ValidationAndPasswordFile(t *testing.T) {
+	if err := configErrorFromArgs(t, "--scrape-interval", "0s"); err == nil {
+		t.Fatal("expected error for non-positive --scrape-interval")
+	}
+	if err := configErrorFromArgs(t, "--metrics-path", "/healthz"); err == nil {
+		t.Fatal("expected error for colliding --metrics-path /healthz")
+	}
+	if err := configErrorFromArgs(t, "--metrics-path", "metrics"); err == nil {
+		t.Fatal("expected error for --metrics-path without leading slash")
+	}
+
+	secretPath := filepath.Join(t.TempDir(), "mqtt_pass")
+	if err := os.WriteFile(secretPath, []byte("super-secret\r\n"), 0o600); err != nil {
+		t.Fatalf("write secret file: %v", err)
+	}
+	cfg := mustConfigFromArgs(t, "--mqtt-password-file", secretPath)
+	if cfg.MQTTPassword != "super-secret" {
+		t.Fatalf("MQTTPassword = %q, want super-secret", cfg.MQTTPassword)
 	}
 }
 

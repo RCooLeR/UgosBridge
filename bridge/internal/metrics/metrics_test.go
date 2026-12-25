@@ -1,6 +1,7 @@
 package metrics
 
 import (
+	"errors"
 	"reflect"
 	"testing"
 
@@ -74,5 +75,38 @@ func TestVMMemoryUsageBytesIgnoresStoppedVMs(t *testing.T) {
 	}
 	if got := vmMemoryUsageBytes(stopped); got != 0 {
 		t.Fatalf("stopped VM used memory = %d, want 0", got)
+	}
+}
+
+func TestUpdateErrorPreservesLastGoodSnapshotAndFlipsUpToZero(t *testing.T) {
+	registry := prometheus.NewRegistry()
+	m := New(registry)
+
+	m.Update(model.Snapshot{
+		Host: &model.HostSnapshot{
+			Name: "dxp6800_pro",
+			Networks: []model.NetworkSnapshot{
+				{Name: "eth0", SpeedMbps: -1},
+			},
+		},
+	}, nil)
+
+	m.Update(model.Snapshot{}, errors.New("docker timeout"))
+
+	families, err := registry.Gather()
+	if err != nil {
+		t.Fatalf("gather metrics: %v", err)
+	}
+	byName := make(map[string]float64, len(families))
+	for _, f := range families {
+		if len(f.Metric) > 0 {
+			byName[f.GetName()] = f.Metric[0].GetGauge().GetValue()
+		}
+	}
+	if got, ok := byName["ugos_bridge_up"]; !ok || got != 0 {
+		t.Fatalf("ugos_bridge_up = %v (present=%v), want 0", got, ok)
+	}
+	if got, ok := byName["ugos_bridge_host_network_speed_mbps"]; !ok || got != 0 {
+		t.Fatalf("ugos_bridge_host_network_speed_mbps = %v (present=%v), want preserved 0", got, ok)
 	}
 }

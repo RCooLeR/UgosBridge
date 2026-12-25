@@ -1,4 +1,5 @@
 # syntax=docker/dockerfile:1
+# check=error=true
 
 FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24@sha256:b06f2e2c1335c73a9a528db388690cf5190e2d93d1352bfe962ddd2cfc21b968 AS builder
 
@@ -35,7 +36,9 @@ RUN apt-get update \
     && packages="ca-certificates libvirt-clients nut-client" \
     && if [ "$TARGETARCH" = "amd64" ]; then packages="$packages intel-gpu-tools"; fi \
     && DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y $packages \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 ugos \
+    && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin ugos
 
 LABEL org.opencontainers.image.title="ugos-bridge" \
       org.opencontainers.image.description="Lightweight UGOS and Docker metrics bridge for NAS hosts and Compose stacks" \
@@ -45,7 +48,7 @@ LABEL org.opencontainers.image.title="ugos-bridge" \
       org.opencontainers.image.revision="$COMMIT" \
       org.opencontainers.image.created="$DATE"
 
-COPY --link --from=builder /out/ugos-bridge /usr/local/bin/ugos-bridge
+COPY --link --chmod=0555 --from=builder /out/ugos-bridge /usr/local/bin/ugos-bridge
 
 EXPOSE 9877
 STOPSIGNAL SIGTERM

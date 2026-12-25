@@ -95,6 +95,7 @@ type fakeDockerClient struct {
 	listIncludeSize bool
 	inspectCalls    int
 	oomEventCalls   int
+	oomQueries      []oomQuery
 }
 
 func (f *fakeDockerClient) ListContainers(_ context.Context, includeSize bool) ([]dockerapi.ContainerSummary, error) {
@@ -182,8 +183,9 @@ func (f *fakeDockerClient) ContainerInspect(_ context.Context, _ string) (docker
 	}, nil
 }
 
-func (f *fakeDockerClient) ContainerOOMEvents(_ context.Context, _, _ time.Time) ([]dockerapi.ContainerEvent, error) {
+func (f *fakeDockerClient) ContainerOOMEvents(_ context.Context, since, until time.Time) ([]dockerapi.ContainerEvent, error) {
 	f.oomEventCalls++
+	f.oomQueries = append(f.oomQueries, oomQuery{since: since, until: until})
 	return []dockerapi.ContainerEvent{
 		{
 			Type:   "container",
@@ -191,4 +193,57 @@ func (f *fakeDockerClient) ContainerOOMEvents(_ context.Context, _, _ time.Time)
 			Actor:  dockerapi.ContainerEventActor{ID: "1234567890ab"},
 		},
 	}, nil
+}
+
+type oomQuery struct {
+	since time.Time
+	until time.Time
+}
+
+func TestCollectOOMEventsAdvancesSinceAndPrunesDeletedContainers(t *testing.T) {
+	client := &fakeDockerClient{}
+	collector := New(client, Config{
+		ContainerConcurrency:   1,
+		DetailedContainerStats: true,
+		Log:                    zerolog.Nop(),
+	})
+	t0 := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
+	collector.lastOOMEventsLookup = t0
+
+	counts, err := collector.collectOOMEvents(context.Background(), t0.Add(5*time.Second))
+	if err != nil {
+		t.Fatalf("first collectOOMEvents() error = %v", err)
+	}
+	if counts["1234567890ab"] != 1 {
+		t.Fatalf("first OOM count = %d, want 1", counts["1234567890ab"])
+	}
+
+	// Same second should not re-query Docker events.
+	counts, err = collector.collectOOMEvents(context.Background(), t0.Add(5*time.Second))
+	if err != nil {
+		t.Fatalf("same-second collectOOMEvents() error = %v", err)
+	}
+	if len(client.oomQueries) != 1 {
+		t.Fatalf("oomQueries count = %d, want 1", len(client.oomQueries))
+	}
+
+	// Next poll starts at previous until+1s so boundary-second events are not double-counted.
+	counts, err = collector.collectOOMEvents(context.Background(), t0.Add(10*time.Second))
+	if err != nil {
+		t.Fatalf("second collectOOMEvents() error = %v", err)
+	}
+	if len(client.oomQueries) != 2 {
+		t.Fatalf("oomQueries count = %d, want 2", len(client.oomQueries))
+	}
+	if !client.oomQueries[1].since.Equal(t0.Add(6 * time.Second)) {
+		t.Fatalf("second query since = %v, want %v", client.oomQueries[1].since, t0.Add(6*time.Second))
+	}
+	if counts["1234567890ab"] != 2 {
+		t.Fatalf("second OOM count = %d, want 2", counts["1234567890ab"])
+	}
+
+	collector.pruneOOMEvents(nil)
+	if len(collector.oomEventsByID) != 0 {
+		t.Fatalf("oomEventsByID after prune = %#v, want empty", collector.oomEventsByID)
+	}
 }

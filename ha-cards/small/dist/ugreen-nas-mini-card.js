@@ -683,7 +683,7 @@ var T = {
 			title: "CPU",
 			accent: T.blue,
 			valuePercent: c,
-			temperatureCelsius: h ?? 0,
+			temperatureCelsius: h,
 			fanSpeeds: ce.cpu.length > 0 ? ce.cpu : void 0,
 			series: Oe
 		},
@@ -701,7 +701,7 @@ var T = {
 			title: "GPU",
 			accent: T.green,
 			valuePercent: _,
-			temperatureCelsius: v ?? 0,
+			temperatureCelsius: v,
 			series: Ae
 		}],
 		{
@@ -3533,7 +3533,6 @@ var er = (e) => ut(e)?.unit, K = (e, t) => {
 			title: "CPU",
 			accent: T.blue,
 			valuePercent: 0,
-			temperatureCelsius: 0,
 			series: [
 				0,
 				0,
@@ -4062,7 +4061,7 @@ var er = (e) => ut(e)?.unit, K = (e, t) => {
 			icon: "chip",
 			accent: T.blue,
 			value: si(r?.valuePercent ?? 0),
-			secondary: r ? di(r.temperatureCelsius) : "Unavailable",
+			secondary: r?.temperatureCelsius === void 0 ? "Unavailable" : di(r.temperatureCelsius),
 			progress: _i((r?.valuePercent ?? 0) / 100),
 			fanSpeeds: r?.fanSpeeds
 		},
@@ -4081,7 +4080,7 @@ var er = (e) => ut(e)?.unit, K = (e, t) => {
 			icon: "gpu",
 			accent: T.green,
 			value: a ? si(a.valuePercent) : "N/A",
-			secondary: a ? di(a.temperatureCelsius) : "Unavailable",
+			secondary: a?.temperatureCelsius === void 0 ? "Unavailable" : di(a.temperatureCelsius),
 			progress: _i((a?.valuePercent ?? 0) / 100)
 		},
 		{

@@ -459,7 +459,7 @@ export const buildLiveDashboardModel = (
       title: 'CPU',
       accent: THEME_COLORS.blue,
       valuePercent: cpuPercent,
-      temperatureCelsius: cpuTemperature ?? 0,
+      temperatureCelsius: cpuTemperature,
       fanSpeeds: fans.cpu.length > 0 ? fans.cpu : undefined,
       series: cpuSeries
     },
@@ -479,7 +479,7 @@ export const buildLiveDashboardModel = (
             title: 'GPU',
             accent: THEME_COLORS.green,
             valuePercent: gpuBusyPercent,
-            temperatureCelsius: gpuTemperature ?? 0,
+            temperatureCelsius: gpuTemperature,
             series: gpuSeries
           }
         ]
