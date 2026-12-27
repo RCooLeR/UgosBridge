@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-27
+
 ### Added
 
 - Run several bridges against one MQTT broker and Home Assistant with
@@ -26,9 +28,26 @@
 
 - The online availability payload now starts with a prefix derived from the
   MQTT client ID (`online_<client_hash>_<process_hash>`).
+- Organize documentation by component, with a minimal root README, bridge
+  references under `bridge/docs/`, and shared card guides under `ha-cards/docs/`.
+  Build paths and configuration are unchanged.
+- Move Prometheus and Home Assistant MQTT packages to `internal/metrics` and
+  `internal/hamqtt`, matching the other bridges. Simplify their Go API names;
+  metric names, MQTT topics, discovery IDs, and publishing behavior are unchanged.
+- Update the Go toolchain to 1.27.5, `urfave/cli/v3` to 3.17.0, `prometheus/common`
+  to 0.75.0, `procfs` to 0.23.0, `golang.org/x/net` to 0.65.0, `govulncheck` to
+  1.11.0, and the remaining runtime dependencies. Update pinned container images to
+  `golang:1.27.5-alpine3.25` and refreshed `debian:13.8-slim` digests.
+- Update Vite to 8.4.6, TypeScript to 7.1.2, and Simple Icons to 16.42.0, bump
+  card package versions to 1.0.8, and rebuild both Home Assistant bundles.
+- Update GoReleaser to 2.20.7, its action to 7.3.0, `actions/setup-node` to 7.2.0,
+  and the Docker login action to 4.8.0.
 
 ### Fixed
 
+- Harden Docker API, host, and VM collectors, MQTT availability replay, metrics
+  snapshot concurrency/locking, CLI configuration validation, non-root Dockerfile
+  permissions, Compose examples, and Home Assistant card live models ([#49](https://github.com/RCooLeR/UgosBridge/pull/49)).
 - Use concise container names for host-scoped nodes even when Memory arrives
   before Docker metadata, and shorten image digests with the full value on hover.
 - Keep nested filesystem paths intact in the cards: `/mnt/userdata` no longer
@@ -37,25 +56,12 @@
   has no `/proc/mdstat` (for example most single-board computers); they report
   no arrays.
 
-- Organize documentation by component, with a minimal root README, bridge
-  references under `bridge/docs/`, and shared card guides under `ha-cards/docs/`.
-  Build paths and configuration are unchanged.
-- Move Prometheus and Home Assistant MQTT packages to `internal/metrics` and
-  `internal/hamqtt`, matching the other bridges. Simplify their Go API names;
-  metric names, MQTT topics, discovery IDs, and publishing behavior are unchanged.
-- Update the Go toolchain to 1.27.4, `procfs` to 0.23.0, `x/net` to 0.61.0,
-  and the remaining runtime and vulnerability-scanner dependencies. Refresh the
-  pinned Go/Alpine and Debian image digests without changing the runtime OS line.
-- Update Vite to 8.3.5 and Simple Icons to 16.35.0, refresh compatible card-build
-  dependencies, and rebuild the Home Assistant bundles.
-- Update GoReleaser to 2.19.0, its action to 7.3.0, and the Docker login action
-  to 4.7.0. Keep CI on the latest Node 24 LTS patch.
-
 ### Security
 
-- Include Go 1.27.3's `crypto/x509` security fixes in source and release builds.
-- Require Go 1.27.4 for source and container builds to include the `net/http`
-  fix for GO-2026-6859.
+- Require Go 1.27.5 for source, CI, and container builds to include Go 1.27.3–1.27.5
+  standard-library security fixes (including GO-2026-6859 / CVE-2026-97054 and
+  CVE-2026-97044–97053), and update `gorilla/websocket` (GO-2026-6278) and
+  `golang.org/x/crypto` / `golang.org/x/net` (GO-2026-5932).
 
 ## [1.0.7] - 2026-10-12
 
@@ -268,7 +274,8 @@ rebuilds, adds NUT UPS monitoring, and restores complete NAS card telemetry.
 - Refresh the bundled detailed and compact Home Assistant card resources after
   deployment.
 
-[Unreleased]: https://github.com/RCooLeR/UgosBridge/compare/v1.0.7...HEAD
+[Unreleased]: https://github.com/RCooLeR/UgosBridge/compare/v1.0.8...HEAD
+[1.0.8]: https://github.com/RCooLeR/UgosBridge/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/RCooLeR/UgosBridge/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/RCooLeR/UgosBridge/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/RCooLeR/UgosBridge/compare/v1.0.4...v1.0.5

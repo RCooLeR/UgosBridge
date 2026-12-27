@@ -12,16 +12,15 @@ Prometheus metrics are served on `:9877` by default. MQTT/Home Assistant export 
 
 ## [Changelog](https://github.com/RCooLeR/UgosBridge/blob/master/CHANGELOG.md)
 
+### 1.0.8 - 2026-12-27
+
+- Added opt-in multi-node MQTT identity scope (`UGOS_BRIDGE_MQTT_IDENTITY_SCOPE=host`), duplicate-bridge availability guard, and card `host` selection (default `global` scope preserves all existing topics and HA unique IDs).
+- Hardened Docker/host/VM collectors, MQTT availability replay, metrics locking, CLI validation, non-root Dockerfile permissions, and HA card models; fixed nested filesystem pool duplication and hosts without `/proc/mdstat`.
+- Updated Go to 1.27.5 with security fixes (`gorilla/websocket`, `GO-2026-5932`, `urfave/cli/v3` 3.17.0, `golang.org/x/net` 0.65.0), `debian:13.8-slim` runtime digests, and rebuilt both Home Assistant card bundles (Vite 8.4.6, TypeScript 7.1.2, Simple Icons 16.42.0).
+
 ### 1.0.7 - 2026-10-12
 
 - Updated Vite to 8.3.4 and Simple Icons to 16.34.0 and regenerated both Home Assistant card bundles. The bridge runtime and configuration are unchanged.
-
-### 1.0.6 - 2026-10-12
-
-- Security update: Go 1.27.2 and `golang.org/x/net` 0.60.0 with the October HTTP and TLS fixes.
-- Updated Go dependencies (Prometheus client 1.25, `urfave/cli` 3.14) and the Debian 13.7 runtime image.
-- Updated the card build dependencies and regenerated both Home Assistant card bundles.
-- Public metrics, configuration, and Home Assistant card behavior are unchanged.
 
 Full history: [CHANGELOG.md](https://github.com/RCooLeR/UgosBridge/blob/master/CHANGELOG.md) · [GitHub Releases](https://github.com/RCooLeR/UgosBridge/releases)
 
