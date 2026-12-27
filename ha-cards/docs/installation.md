@@ -24,9 +24,9 @@ module**. For YAML-managed resources, use:
 
 ```yaml
 resources:
-  - url: /local/nas/ugreen-nas-card.js?v=1.0.7
+  - url: /local/nas/ugreen-nas-card.js?v=1.0.8
     type: module
-  - url: /local/nas/ugreen-nas-mini-card.js?v=1.0.7
+  - url: /local/nas/ugreen-nas-mini-card.js?v=1.0.8
     type: module
 ```
 
